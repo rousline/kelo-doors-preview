@@ -10,9 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
 <script>
-// Тема: из адреса (?t=dark), иначе из памяти браузера, иначе светлая
-(function(){var q=new URLSearchParams(location.search).get('t'),s=null;try{s=localStorage.getItem('kk-theme')}catch(e){}
-var t=(q==='dark'||q==='light')?q:(s==='dark'?'dark':'light');document.documentElement.dataset.theme=t;try{localStorage.setItem('kk-theme',t)}catch(e){}})();
+// Тема при загрузке: ночью (с 19:00 до 7:00 по часам посетителя) тёмная, днём светлая.
+// Выбор значком или адресом (?t=dark) действует до закрытия вкладки, потом снова по времени.
+(function(){var q=new URLSearchParams(location.search).get('t'),s=null,h=new Date().getHours();try{s=sessionStorage.getItem('kk-theme')}catch(e){}
+if(q==='dark'||q==='light'){s=q;try{sessionStorage.setItem('kk-theme',q)}catch(e){}}
+document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)?'dark':'light')})();
 </script>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -65,7 +67,7 @@ var t=(q==='dark'||q==='light')?q:(s==='dark'?'dark':'light');document.documentE
 <script>
 (function(){var b=document.getElementById('theme'),r=document.documentElement;
 function paint(){var t=r.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему';b.setAttribute('aria-label',t);b.title=t}
-b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('kk-theme',r.dataset.theme)}catch(e){};paint()});paint()})();
+b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{sessionStorage.setItem('kk-theme',r.dataset.theme)}catch(e){};paint()});paint()})();
 </script>
 </body>
 </html>
