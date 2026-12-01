@@ -15,12 +15,13 @@ const rub = n => n.toLocaleString('ru-RU').replace(/ |\s/g, ' ') + ' ₽';
 const priceOf = (id, w) => MODELS[id].k ? Math.round(BASE[w] * MODELS[id].k) : null;
 const priceFrom = id => MODELS[id].k ? 'от ' + rub(priceOf(id, 700)) : 'Цена по запросу';
 
-// Нижняя панель на телефоне: расчёт и мессенджер всегда под пальцем
+// Нижняя панель на телефоне: расчёт всегда под пальцем.
+// Вторая кнопка «Написать» вернётся, когда будет ссылка на мессенджер мастерской (Telegram или MAX):
+// пока её нет, обе кнопки вели бы в одну и ту же форму.
 if (document.querySelector('.top__in') && document.querySelector('form[data-proto]')) {
   const target = document.getElementById('calc') ? '#calc' : '#ask';
-  document.body.insertAdjacentHTML('beforeend', `<nav class="dock" aria-label="Быстрые действия">
-    <a class="btn" href="${target}">Рассчитать дверь</a>
-    <a class="btn btn--ghost tbd" href="${target}" title="Сюда встанет ссылка на Telegram или MAX мастерской">Написать</a></nav>`);
+  document.body.insertAdjacentHTML('beforeend', `<nav class="dock" style="grid-template-columns: 1fr" aria-label="Быстрые действия">
+    <a class="btn" href="${target}">Рассчитать дверь</a></nav>`);
 }
 
 // Форма: в прототипе ничего не отправляется
