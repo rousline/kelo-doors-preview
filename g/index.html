@@ -102,43 +102,20 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
     <div>
       <div class="head"><h2>Конструкция</h2>
       <p class="lead">Каркас из сухой сосны, с двух сторон — облицовка из досок кело. Доски подбирают по рисунку, клеят и шлифуют вручную.</p></div>
-      <fieldset class="sizes sect-pick"><legend>Разрез двери</legend>
-        <label class="chip"><input type="radio" name="sect" value="int" checked><span>Межкомнатная</span></label>
-        <label class="chip"><input type="radio" name="sect" value="ent"><span>Входная</span></label>
-      </fieldset>
-      <svg class="section-svg" id="sect-int" style="color: var(--ink-soft)" viewBox="0 0 640 250" role="img" aria-label="Горизонтальный разрез межкомнатной двери: коробка 50 на 100 миллиметров, полотно около 80 миллиметров, каркас из сухой сосны, утеплитель и облицовка кело с двух сторон">
-        <g font-family="Manrope, sans-serif" font-size="13" fill="currentColor">
-          <rect x="40" y="70" width="50" height="100" fill="#C8A678"/><rect x="550" y="70" width="50" height="100" fill="#C8A678"/>
-          <rect x="98" y="78" width="444" height="20" style="fill: var(--sapwood)"/><rect x="98" y="142" width="444" height="20" style="fill: var(--sapwood)"/>
-          <rect x="98" y="98" width="444" height="44" style="fill: var(--line)"/>
-          <g fill="#C8A678"><rect x="98" y="98" width="34" height="44"/><rect x="508" y="98" width="34" height="44"/><rect x="303" y="98" width="34" height="44"/></g>
-          
-          <text x="217" y="124" text-anchor="middle" font-size="12">утеплитель</text><text x="422" y="124" text-anchor="middle" font-size="12">утеплитель</text>
-          <path d="M98 190h444M98 184v12M542 184v12" stroke="currentColor" fill="none"/><text x="320" y="212" text-anchor="middle">полотно 700, 800 или 900 мм</text>
-          <path d="M618 78v84M612 78h12M612 162h12" stroke="currentColor" fill="none"/><text x="636" y="124" text-anchor="end" font-size="12">80</text>
-          <text x="40" y="58">коробка 50 × 100</text>
-          <text x="180" y="58">облицовка кело</text><path d="M224 62v16" stroke="currentColor"/>
-          <text x="380" y="58">каркас из сухой сосны</text><path d="M440 62l-110 40" stroke="currentColor" fill="none"/>
+      <svg class="section-svg" viewBox="0 0 520 214" role="img" aria-label="Горизонтальный разрез двери: коробка 50 на 100 миллиметров, полотно из трёх слоёв — облицовка кело, каркас из сухой сосны, облицовка кело">
+        <g font-family="Manrope, sans-serif" font-size="15" text-anchor="middle">
+          <rect x="10" y="50" width="44" height="112" fill="#C8A678"/><rect x="466" y="50" width="44" height="112" fill="#C8A678"/>
+          <rect x="62" y="60" width="396" height="26" style="fill: var(--sapwood)"/><rect x="62" y="126" width="396" height="26" style="fill: var(--sapwood)"/>
+          <rect x="62" y="86" width="396" height="40" fill="#C8A678"/>
+          <g style="fill: var(--paper)"><text x="260" y="78">облицовка кело</text><text x="260" y="144">облицовка кело</text></g>
+          <text x="260" y="111" fill="#2A2622">каркас из сухой сосны</text>
+          <g style="fill: var(--graphite)">
+            <text x="10" y="38" text-anchor="start">коробка 50 × 100</text>
+            <text x="260" y="206">полотно 700, 800 или 900 мм</text>
+          </g>
+          <path d="M62 180h396M62 172v16M458 172v16" style="stroke: var(--graphite)" stroke-width="1.5" fill="none"/>
         </g>
       </svg>
-      <svg class="section-svg" id="sect-ent" hidden style="color: var(--ink-soft)" viewBox="0 0 640 250" role="img" aria-label="Горизонтальный разрез входной двери: коробка 50 на 100 миллиметров, полотно около 80 миллиметров, каркас из сосны с терморазрывом, утеплитель и облицовка кело с двух сторон">
-        <g font-family="Manrope, sans-serif" font-size="13" fill="currentColor">
-          <rect x="40" y="70" width="50" height="100" fill="#C8A678"/><rect x="550" y="70" width="50" height="100" fill="#C8A678"/>
-          <rect x="98" y="78" width="444" height="20" style="fill: var(--sapwood)"/><rect x="98" y="142" width="444" height="20" style="fill: var(--sapwood)"/>
-          <rect x="98" y="98" width="444" height="44" style="fill: var(--line)"/>
-          <g fill="#C8A678"><rect x="98" y="98" width="34" height="44"/><rect x="508" y="98" width="34" height="44"/><rect x="303" y="98" width="34" height="44"/></g>
-          <g fill="#2A2622"><rect x="40" y="117" width="50" height="6"/><rect x="550" y="117" width="50" height="6"/><rect x="98" y="117" width="34" height="6"/><rect x="303" y="117" width="34" height="6"/><rect x="508" y="117" width="34" height="6"/></g>
-          <text x="217" y="124" text-anchor="middle" font-size="12">утеплитель</text><text x="422" y="124" text-anchor="middle" font-size="12">утеплитель</text>
-          <path d="M98 190h444M98 184v12M542 184v12" stroke="currentColor" fill="none"/><text x="320" y="212" text-anchor="middle">полотно 700, 800 или 900 мм</text>
-          <path d="M618 78v84M612 78h12M612 162h12" stroke="currentColor" fill="none"/><text x="636" y="124" text-anchor="end" font-size="12">80</text>
-          <text x="40" y="58">коробка 50 × 100</text>
-          <text x="180" y="58">облицовка кело</text><path d="M224 62v16" stroke="currentColor"/>
-          <text x="300" y="58">каркас из сосны</text><path d="M345 62l-24 38" stroke="currentColor" fill="none"/>
-          <text x="440" y="58">терморазрыв</text><path d="M482 62l40 55" stroke="currentColor" fill="none"/>
-        </g>
-      </svg>
-      <p class="sect-note" id="note-int"><span class="tbd" title="В роликах: все двери, включая межкомнатные, утеплены пеноплексом. В брифе этого нет — подтвердить. Схема условная: число перемычек каркаса и толщину облицовки уточнить">Внутри полотна — утеплитель: дверь тише и теплее.</span></p>
-      <p class="sect-note" id="note-ent" hidden><span class="tbd" title="В брифе: входное исполнение с утеплением и опциональным терморазрывом — отдельное согласование. Как именно устроен терморазрыв, неизвестно: схема условная, нужен эскиз от Андрея">Входная дверь — с утеплением и терморазрывом в каркасе и коробке. Конструкцию согласуем под ваш дом.</span></p>
     </div>
     <table class="spec">
       <tr><th>Размер полотна</th><td>700, 800, 900 × 2000 мм; нестандартные — по расчёту</td></tr>
@@ -248,8 +225,6 @@ document.getElementById('hall').innerHTML = Object.keys(MODELS).map(id => {
     <div><div class="model__name">${m.name}</div><div class="model__note">${m.note}</div></div>
     <div class="model__price">${priceFrom(id)}</div></a>`;
 }).join('');
-// Разрез двери: межкомнатная или входная
-document.querySelectorAll('input[name=sect]').forEach(r => r.addEventListener('change', () => { for (const k of ['int', 'ent']) { document.getElementById('sect-' + k).toggleAttribute('hidden', r.value !== k); document.getElementById('note-' + k).toggleAttribute('hidden', r.value !== k); } }));
 // Фильм: играет сам, без звука; уважает настройку «меньше движения»; есть кнопка остановки
 const film = document.getElementById('film'), btn = document.getElementById('pause');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -74,12 +74,6 @@ html[data-theme="dark"] .nophoto { background: repeating-linear-gradient(90deg, 
 .story__text ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
 .story__text li { padding: 9px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
 
-/* Разрез двери: переключатель и подпись */
-.sect-pick { border: 0; padding: 0; margin: 0 0 8px; }
-.sect-pick legend { font-size: 14px; color: var(--ink-soft); padding: 0 0 8px; }
-.section-svg[hidden], .sect-note[hidden] { display: none; }
-.sect-note { font-size: 15px; color: var(--ink-soft); margin-top: 8px; max-width: 34em; }
-
 /* Страницы из подвала: журнал, статья, другие изделия, доставка, политика */
 .gap { height: clamp(56px, 8vw, 104px); }
 .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(16px, 2.2vw, 32px); }
