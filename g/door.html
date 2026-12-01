@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KELO Horizontal — дверь из кело с горизонтальной раскладкой</title>
+<meta name="description" content="Дверь из кело с горизонтальной раскладкой: 700, 800, 900 × 2000 мм, цена от 47 000 ₽ за полотно с коробкой. Производство в Петрозаводске.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<script>
+// Тема: из адреса (?t=dark), иначе из памяти браузера, иначе светлая
+(function(){var q=new URLSearchParams(location.search).get('t'),s=null;try{s=localStorage.getItem('kk-theme')}catch(e){}
+var t=(q==='dark'||q==='light')?q:(s==='dark'?'dark':'light');document.documentElement.dataset.theme=t;try{localStorage.setItem('kk-theme',t)}catch(e){}})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="proto"><span>Прототип, гибрид: карточка двери. Цена пересчитывается по ширине, тема переключается значком справа в шапке.</span></div>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="index.html">KELO KARELIA</a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="doors.html" aria-current="page">Двери</a>
+      <a href="index.html#works">Наши работы</a>
+      <a href="index.html#kelo">О кело</a>
+      <a href="index.html#production">Производство</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <a class="btn" href="#calc">Рассчитать дверь</a>
+    <button type="button" id="theme" class="tgl"><svg class="tgl__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tgl__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head" style="padding-bottom: 28px">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> / <a href="doors.html">Двери</a> / <span id="crumb">KELO Horizontal</span></nav>
+  </div>
+
+  <div class="card">
+    <div class="gallery" id="gallery"></div>
+
+    <div class="buy">
+      <h1 id="name">KELO Horizontal</h1>
+      <p id="text" class="lead"></p>
+      <div class="price" id="price" aria-live="polite"></div>
+      <form id="pick">
+        <fieldset class="sizes" style="border:0;padding:0;margin:0"><legend style="font-size:14px;color:var(--ink-soft);padding:0 0 8px">Ширина полотна, высота 2000 мм</legend>
+          <label class="chip"><input type="radio" name="w" value="700"><span>700</span></label>
+          <label class="chip"><input type="radio" name="w" value="800"><span>800</span></label>
+          <label class="chip"><input type="radio" name="w" value="900"><span>900</span></label>
+          <label class="chip"><input type="radio" name="w" value="0"><span>Свой размер</span></label>
+        </fieldset>
+      </form>
+      <div class="incl">
+        <div><span>Полотно</span><span>в цене</span></div>
+        <div><span class="tbd" title="В брифе коробка входит в цену, на прайс-карточке — «в подарок», отдельно от 7 500 ₽">Коробка 50 × 100</span><span>в цене</span></div>
+        <div><span>Ручка, петли, замок</span><span>отдельно</span></div>
+        <div><span>Наличники и доборы</span><span>отдельно, по метражу</span></div>
+        <div><span>Доставка и монтаж</span><span>отдельно</span></div>
+        <div><span class="tbd" title="Срок из брифа, подтвердить">Срок изготовления</span><span>2–4 недели</span></div>
+        <div><span class="tbd" title="Из видео: дверь 80 — проём 88, дверь 90 — проём 98, высота 206 см. Подтвердить и для 70">Проём под эту дверь</span><span id="hole"></span></div>
+      </div>
+      <div class="sure"><b>Заказываете, не видя дверь вживую?</b><span class="tbd" title="Подтвердить у Андрея как обязательный шаг">Перед отправкой пришлём фото и видео именно вашей двери: рисунок досок, кромку, коробку.</span></div>
+      <a class="btn" href="#calc">Рассчитать эту дверь</a>
+      <p style="font-size:14px;color:var(--ink-soft)">Финальная стоимость зависит от исполнения. Рисунок досок у каждой двери свой — фото показывают характер, а не точную копию.</p>
+    </div>
+  </div>
+</main>
+
+<section class="block block--dark" id="calc">
+  <div class="wrap ask">
+    <div class="split__text">
+      <h2>Расчёт двери</h2>
+      <p class="lead">Модель и ширина уже подставлены. Достаточно имени и контакта — остальное уточним сами.</p>
+      <ol class="next" aria-label="Что будет после заявки">
+        <li>Ответим в рабочее время и уточним проём.</li>
+        <li>Пришлём расчёт и <span class="tbd" title="Андрей в роликах уже так делает: снимает готовые двери для заказчика. Подтвердить как правило">фото дверей, которые есть в мастерской</span>.</li>
+        <li>После согласования изготовим или отгрузим готовую.</li>
+      </ol>
+    </div>
+    <form class="form" data-proto>
+      <label class="field">Имя<input name="name" autocomplete="name" required></label>
+      <label class="field">Телефон или мессенджер<input name="contact" autocomplete="tel" required></label>
+      <label class="field">Модель<input name="model" id="f-model" readonly></label>
+      <label class="field">Ширина, мм<input name="w" id="f-w" inputmode="numeric"></label>
+      <label class="field">Высота, мм<input name="h" inputmode="numeric" value="2000"></label>
+      <label class="field">Количество<input name="qty" inputmode="numeric" value="1"></label>
+      <label class="field full">Комментарий<textarea name="note" placeholder="Куда дверь: баня, дом, входная"></textarea></label>
+      <label class="field full">Фото проёма или чертёж, если есть<input type="file" name="file"></label>
+      <label class="check full"><input type="checkbox" required><span>Согласен на обработку персональных данных. <a href="privacy.html#consent">Текст согласия</a> и <a href="privacy.html">политика обработки</a>.</span></label>
+      <button class="btn full" type="submit">Отправить заявку на расчёт</button>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div><b>KELO KARELIA</b><br>Двери из сухостойной сосны кело.<br>Петрозаводск, Карелия.<br><span class="tbd" title="Нужны данные ИП или ООО">Наименование, ОГРН и адрес — после получения реквизитов.</span></div>
+    <div><a href="doors.html">Двери</a><a href="index.html#kelo">Материал кело</a><a href="index.html#works">Наши работы</a><a href="index.html#production">Производство</a><a href="products.html">Другие изделия</a><a href="index.html#partners">Партнёрам</a></div>
+    <div><a href="delivery.html">Доставка и заказ</a><a href="index.html#contacts">Контакты</a><a href="journal.html">Журнал</a><a href="privacy.html">Политика обработки персональных данных</a></div>
+  </div>
+</footer>
+
+<script src="../shared.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const id = MODELS[q.get('m')] ? q.get('m') : 'horizontal', m = MODELS[id];
+const GAL = {
+  horizontal: [['door-horizontal.webp', 'Дверь под маслом на объекте'], ['door-light-2362.webp', 'Новая дверь без покрытия'], ['door-bath-9.webp', 'Дверь с наличником из необрезной доски', 1], ['door-light-2360.webp', 'Кромка досок крупно'], ['prod-panel.webp', 'Полотно на сборке']],
+  'vertical-gap': [['door-vertical-gap.webp', 'Вертикальная раскладка с зазорами, доска с серой заболонью'], ['doors-light-pair.webp', 'Рядом с горизонтальной дверью']],
+  'vertical-dense': [],
+  glass: [['door-glass.webp', 'Входная дверь со стеклом']],
+  sliding: [['door-sliding.webp', 'Откатная дверь на рельсе']],
+  entrance: [['obj-entrance-front.webp', 'Входная дверь'], ['obj-entrance-wide.webp', 'Входная группа'], ['obj-lake-entrance.webp', 'Вид с улицы', 1]],
+};
+document.title = m.name + ' — дверь из кело, ' + m.note.toLowerCase();
+for (const [k, v] of [['name', m.name], ['crumb', m.name], ['text', m.text]]) document.getElementById(k).textContent = v;
+document.getElementById('f-model').value = m.name;
+const g = document.getElementById('gallery');
+g.innerHTML = GAL[id].length
+  ? GAL[id].map(([src, alt, wide]) => `<figure class="${wide ? 'g-wide' : ''}" style="margin:0"><img src="../img/${src}" alt="${alt}"></figure>`).join('')
+  : `<div class="leaf__frame nophoto g-wide" style="aspect-ratio:4/3">Нужны фото готовой двери: общий вид, фактура, торец, коробка</div>`;
+const pick = document.getElementById('pick'), price = document.getElementById('price'), fw = document.getElementById('f-w');
+function show() {
+  const w = +new FormData(pick).get('w'), p = w ? priceOf(id, w) : null;
+  if (!m.k) price.innerHTML = 'Цена по запросу<small>Рассчитываем по размерам и исполнению</small>';
+  else if (!w) price.innerHTML = 'от ' + rub(Math.round(priceOf(id, 700) * 1.2)) + '<small>Нестандартный размер, ориентировочно +20 % к базовой цене</small>';
+  else price.innerHTML = rub(p) + '<small>Полотно ' + w + ' × 2000 мм и коробка</small>';
+  fw.value = w || '';
+  document.getElementById('hole').textContent = w ? (w + 80) + ' × 2060 мм' : 'рассчитаем по вашим размерам';
+}
+pick.querySelector(`[value="${[700, 800, 900].includes(+q.get('w')) ? q.get('w') : 700}"]`).checked = true;
+pick.addEventListener('change', show); show();
+</script>
+<script>
+(function(){var b=document.getElementById('theme'),r=document.documentElement;
+function paint(){var t=r.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему';b.setAttribute('aria-label',t);b.title=t}
+b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('kk-theme',r.dataset.theme)}catch(e){};paint()});paint()})();
+</script>
+</body>
+</html>
