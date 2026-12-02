@@ -16,7 +16,7 @@
 if(q==='dark'||q==='light'){s=q;try{sessionStorage.setItem('kk-theme',q)}catch(e){}}
 document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)?'dark':'light')})();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261202161028">
+<link rel="stylesheet" href="styles.css?v=20261202162344">
 </head>
 <body>
 <div class="proto"><span>Прототип, гибрид: карточка двери. Цена пересчитывается по ширине, тема переключается значком справа в шапке.</span></div>
@@ -32,6 +32,8 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
     </nav>
     <a class="btn" href="#calc">Оставить заявку</a>
     <button type="button" id="theme" class="tgl"><svg class="tgl__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tgl__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
+    <button type="button" class="tgl burger" id="menu-btn" aria-label="Все разделы" title="Все разделы" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Все разделы" hidden><a href="doors.html">Двери</a><a href="index.html#works">Наши работы</a><a href="index.html#kelo">О кело</a><a href="index.html#production">Производство</a><a href="products.html">Другие изделия</a><a href="index.html#partners">Партнёрам</a><a href="delivery.html">Доставка и заказ</a><a href="journal.html">Блог</a><a href="index.html#contacts">Контакты</a></nav>
   </div>
 </header>
 
@@ -98,11 +100,11 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   <div class="wrap foot__in">
     <div><b>KELO KARELIA</b><br>Двери из сухостойной сосны кело.<br>Петрозаводск, Карелия.<br><span class="tbd" title="Нужны данные ИП или ООО">Наименование, ОГРН и адрес — после получения реквизитов.</span></div>
     <div><a href="doors.html">Двери</a><a href="index.html#kelo">Материал кело</a><a href="index.html#works">Наши работы</a><a href="index.html#production">Производство</a><a href="products.html">Другие изделия</a><a href="index.html#partners">Партнёрам</a></div>
-    <div><a href="delivery.html">Доставка и заказ</a><a href="index.html#contacts">Контакты</a><a href="journal.html">Блог</a><a href="privacy.html">Политика обработки персональных данных</a></div>
+    <div><a href="delivery.html">Доставка и заказ</a><a href="index.html#contacts">Контакты</a><a href="journal.html">Блог</a><a href="https://www.instagram.com/dveri_iz_kelo" target="_blank" rel="noopener">Instagram</a><a href="privacy.html">Политика обработки персональных данных</a></div>
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202161028"></script>
+<script src="../shared.js?v=20261202162344"></script>
 <script>
 const q = new URLSearchParams(location.search);
 const id = MODELS[q.get('m')] ? q.get('m') : 'horizontal', m = MODELS[id];
@@ -138,5 +140,6 @@ pick.addEventListener('change', show); show();
 function paint(){var t=r.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{sessionStorage.setItem('kk-theme',r.dataset.theme)}catch(e){};paint()});paint()})();
 </script>
+<script src="menu.js?v=20261202162344"></script>
 </body>
 </html>
