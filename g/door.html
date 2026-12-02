@@ -19,7 +19,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/favicon-180.png">
-<link rel="stylesheet" href="styles.css?v=20261202210851">
+<link rel="stylesheet" href="styles.css?v=20261202214159">
 </head>
 <body>
 <div class="proto"><span>Прототип, гибрид: карточка двери. Цена пересчитывается по ширине, тема переключается значком справа в шапке.</span></div>
@@ -108,7 +108,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202210851"></script>
+<script src="../shared.js?v=20261202214159"></script>
 <script>
 const q = new URLSearchParams(location.search);
 const id = MODELS[q.get('m')] ? q.get('m') : 'horizontal', m = MODELS[id];
@@ -144,6 +144,6 @@ pick.addEventListener('change', show); show();
 function paint(){var t=r.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{sessionStorage.setItem('kk-theme',r.dataset.theme)}catch(e){};paint()});paint()})();
 </script>
-<script src="menu.js?v=20261202210851"></script>
+<script src="menu.js?v=20261202214159"></script>
 </body>
 </html>
