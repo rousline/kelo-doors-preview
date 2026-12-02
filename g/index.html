@@ -16,7 +16,7 @@
 if(q==='dark'||q==='light'){s=q;try{sessionStorage.setItem('kk-theme',q)}catch(e){}}
 document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)?'dark':'light')})();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261202130012">
+<link rel="stylesheet" href="styles.css?v=20261202131902">
 </head>
 <body>
 <div class="proto"><span>Прототип, гибрид: состав и светлая гамма по брифу, фильм и история объекта из варианта В. Тема переключается значком справа в шапке.</span></div>
@@ -31,7 +31,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <a href="#production">Производство</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn" href="#ask">Рассчитать дверь</a>
+    <a class="btn" href="#ask">Оставить заявку</a>
     <button type="button" id="theme" class="tgl"><svg class="tgl__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tgl__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
   </div>
 </header>
@@ -146,8 +146,8 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   <div class="wrap">
     <div class="head"><h2>Как заказать</h2></div>
     <ol class="steps">
-      <li>Оставьте заявку и укажите размеры</li>
-      <li>Уточним назначение двери и раскладку</li>
+      <li>Оставьте заявку: имя и телефон</li>
+      <li>Уточним размеры, назначение двери и раскладку</li>
       <li>Подготовим расчёт</li>
       <li>Согласуем комплектацию</li>
       <li>Изготовим дверь</li>
@@ -163,7 +163,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
         <h2>Архитекторам, дизайнерам и строителям</h2>
         <p>Подготовим расчёт по размерам, обсудим варианты раскладки и комплектации, поможем подобрать изделия из кело для вашего проекта. Отправьте чертёж или описание задачи — свяжемся для уточнения деталей.</p>
       </div>
-      <a class="btn" href="#ask">Запросить спецификацию</a>
+      <a class="btn" href="#ask">Оставить заявку</a>
     </div>
   </div>
 </section>
@@ -185,7 +185,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   <div class="wrap ask">
     <div class="split__text">
       <h2>Расскажите о вашем проекте</h2>
-      <p class="lead">Поможем выбрать подходящую дверь из кело, уточним размеры и подготовим индивидуальное предложение.</p>
+      <p class="lead">Оставьте телефон — перезвоним, поможем выбрать дверь, уточним размеры и подготовим расчёт.</p>
       <ol class="next" aria-label="Что будет после заявки">
         <li>Ответим в рабочее время и уточним проём.</li>
         <li>Пришлём расчёт и <span class="tbd" title="Андрей в роликах уже так делает: снимает готовые двери для заказчика. Подтвердить как правило">фото дверей, которые есть в мастерской</span>.</li>
@@ -194,16 +194,11 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <p id="contacts">Производство — Петрозаводск, Карелия.<br><span class="tbd" title="Телефон и Telegram взяты из шапки Instagram @dveri_iz_kelo 02.12.2026 — подтвердить у Андрея, что на сайт ставим именно их; почту добавить"><a href="tel:+79110506583">+7 911 050-65-83</a> · <a href="https://t.me/dveri_iz_kelo">Telegram</a></span></p>
     </div>
     <form class="form" data-proto>
-      <label class="field">Имя<input name="name" autocomplete="name" required></label>
-      <label class="field">Телефон или мессенджер<input name="contact" autocomplete="tel" required></label>
-      <label class="field">Ширина, мм<input name="w" inputmode="numeric" placeholder="800"></label>
-      <label class="field">Высота, мм<input name="h" inputmode="numeric" placeholder="2000"></label>
-      <label class="field">Количество<input name="qty" inputmode="numeric" value="1"></label>
-      <label class="field">Раскладка<select name="layout"><option>Горизонтальная</option><option>Вертикальная с зазорами</option><option>Плотная вертикальная</option><option>Пока не знаю</option></select></label>
-      <label class="field full">Комментарий<textarea name="note" placeholder="Куда дверь: баня, дом, входная"></textarea></label>
-      <label class="field full">Фото проёма или чертёж, если есть<input type="file" name="file"></label>
+      <label class="field">Имя<input name="name" autocomplete="name"></label>
+      <label class="field">Телефон<input name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>
+      <label class="field full">Комментарий<textarea name="note" placeholder="Если удобно — размеры проёма и куда дверь: баня, дом, входная"></textarea></label>
       <label class="check full"><input type="checkbox" required><span>Согласен на обработку персональных данных. <a href="privacy.html#consent">Текст согласия</a> и <a href="privacy.html">политика обработки</a>.</span></label>
-      <button class="btn full" type="submit">Отправить заявку на расчёт</button>
+      <button class="btn full" type="submit">Свяжитесь со мной</button>
     </form>
   </div>
 </section>
@@ -217,7 +212,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202130012"></script>
+<script src="../shared.js?v=20261202131902"></script>
 <script>
 document.getElementById('hall').innerHTML = Object.keys(MODELS).map(id => {
   const m = MODELS[id];

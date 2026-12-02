@@ -15,13 +15,12 @@ const rub = n => n.toLocaleString('ru-RU').replace(/ |\s/g, ' ') + ' ₽';
 const priceOf = (id, w) => MODELS[id].k ? Math.round(BASE[w] * MODELS[id].k) : null;
 const priceFrom = id => MODELS[id].k ? 'от ' + rub(priceOf(id, 700)) : 'Цена по запросу';
 
-// Нижняя панель на телефоне: расчёт и мессенджер всегда под пальцем.
-// Telegram взят из шапки Instagram @dveri_iz_kelo (02.12.2026) — подтвердить у Андрея.
+// Нижняя панель на телефоне: одна кнопка, как и везде на сайте (замечание Андрея 02.12.2026:
+// не плодить «рассчитать / заказать / написать» — действие одно, оставить телефон).
 if (document.querySelector('.top__in') && document.querySelector('form[data-proto]')) {
   const target = document.getElementById('calc') ? '#calc' : '#ask';
-  document.body.insertAdjacentHTML('beforeend', `<nav class="dock" aria-label="Быстрые действия">
-    <a class="btn" href="${target}">Рассчитать дверь</a>
-    <a class="btn btn--ghost" href="https://t.me/dveri_iz_kelo">Написать в Telegram</a></nav>`);
+  document.body.insertAdjacentHTML('beforeend', `<nav class="dock" style="grid-template-columns: 1fr" aria-label="Быстрые действия">
+    <a class="btn" href="${target}">Оставить заявку</a></nav>`);
 }
 
 // Форма: в прототипе ничего не отправляется
@@ -31,5 +30,5 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   let box = f.querySelector('.form__done');
   if (!box) { box = document.createElement('p'); box.className = 'form__done full'; box.setAttribute('role', 'status'); f.append(box); }
-  box.textContent = 'Заявка заполнена верно. В прототипе она никуда не отправляется — на сайте уйдёт на почту и в мессенджер мастерской.';
+  box.textContent = 'Спасибо, заявка принята — свяжемся с вами в рабочее время. (В прототипе она никуда не отправляется.)';
 });

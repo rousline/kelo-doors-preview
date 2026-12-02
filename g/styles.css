@@ -1,6 +1,6 @@
 /* Гибрид: каркас и светлая гамма варианта А (по брифу) + фильм, ряд дверей и история объекта из В.
    Две темы на одной вёрстке: светлая (по умолчанию) и тёмная — html[data-theme="dark"]. */
-@import url("../a/styles.css?v=20261202130012");
+@import url("../a/styles.css?v=20261202131902");
 h1, h2 { font-family: "Tenor Sans", "Manrope", sans-serif; font-weight: 400; letter-spacing: -0.01em; }
 h1 { font-size: clamp(40px, 6vw, 84px); line-height: 1.04; }
 .buy h1 { font-size: clamp(34px, 3.6vw, 52px); }
@@ -73,6 +73,8 @@ html[data-theme="dark"] .nophoto { background: repeating-linear-gradient(90deg, 
 .story__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(28px, 4vw, 48px); }
 .story__text ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
 .story__text li { padding: 9px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+
+.form__alt { font-size: 15px; color: inherit; opacity: .85; margin: 0; }
 
 /* Страницы из подвала: журнал, статья, другие изделия, доставка, политика */
 .gap { height: clamp(56px, 8vw, 104px); }

@@ -16,7 +16,7 @@
 if(q==='dark'||q==='light'){s=q;try{sessionStorage.setItem('kk-theme',q)}catch(e){}}
 document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)?'dark':'light')})();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261202130012">
+<link rel="stylesheet" href="styles.css?v=20261202131902">
 </head>
 <body>
 <div class="proto"><span>Прототип, гибрид: каталог. Фильтры работают, тема переключается значком справа в шапке.</span></div>
@@ -30,7 +30,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <a href="index.html#production">Производство</a>
       <a href="index.html#contacts">Контакты</a>
     </nav>
-    <a class="btn" href="index.html#ask">Рассчитать дверь</a>
+    <a class="btn" href="index.html#ask">Оставить заявку</a>
     <button type="button" id="theme" class="tgl"><svg class="tgl__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tgl__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
   </div>
 </header>
@@ -75,7 +75,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202130012"></script>
+<script src="../shared.js?v=20261202131902"></script>
 <script>
 const f = document.getElementById('filters'), list = document.getElementById('list'), empty = document.getElementById('empty');
 function draw() {
