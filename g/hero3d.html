@@ -9,14 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261202203140">
+<link rel="stylesheet" href="styles.css?v=20261202204938">
 <style>
 /* Набросок первого экрана: дверь из Blender на тёмном поле, при прокрутке разбирается на слои */
 body { background: #161311; }
 .h3 { height: 380vh; position: relative; }
 .h3__stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); gap: 24px; }
 .h3__stage { position: relative; height: 100%; display: grid; place-items: center; }
-.h3__stage canvas { height: min(92vh, 900px); height: min(92svh, 900px); aspect-ratio: 4 / 5; max-width: 100%; }
 .h3__glow { position: absolute; inset: 12% 8%; background: radial-gradient(closest-side, rgba(205, 168, 113, .16), transparent 70%); pointer-events: none; }
 .h3__text { position: relative; min-height: 420px; }
 .h3__a, .h3__b { position: absolute; inset: 0; display: grid; align-content: center; gap: 24px; transition: opacity .35s; }
@@ -26,21 +25,27 @@ body { background: #161311; }
 .h3__a .btn { background: #EEE7DB; color: #211E1B; border-color: #EEE7DB; }
 .h3__b { opacity: 0; }
 .h3__b h2 { color: #F3EDE2; }
-.h3__layers { list-style: none; margin: 0; padding: 0; }
-.h3__layers li { display: grid; grid-template-columns: 96px 1fr; gap: 6px 18px; padding: 16px 0; border-top: 1px solid #423C35; opacity: .18; transition: opacity .35s; }
-.h3__layers li.is-on { opacity: 1; }
-.h3__layers b { font-family: "Tenor Sans", sans-serif; font-weight: 400; font-size: 30px; color: #CDA871; grid-row: span 2; }
-.h3__layers strong { color: #F3EDE2; font-size: 19px; font-weight: 600; }
-.h3__layers span { color: #B9B0A2; font-size: 15px; }
+.h3__pic { position: relative; height: min(88vh, 860px); height: min(88svh, 860px); aspect-ratio: 4 / 5; max-width: 100%; }
+.h3__pic canvas { display: block; width: 100%; height: 100%; }
+.h3__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.h3__lines g { opacity: 0; transition: opacity .35s; }
+.h3__lines g.is-on { opacity: 1; }
+.h3__lines path { fill: none; stroke: #CDA871; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.h3__lines ellipse { fill: #CDA871; }
+.h3__notes { list-style: none; margin: 0; padding: 0; }
+.h3__notes li { position: absolute; display: grid; gap: 2px; max-width: 34%; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+.h3__notes li.is-on { opacity: 1; transform: none; }
+.h3__notes strong { color: #F3EDE2; font-size: 16px; font-weight: 600; line-height: 1.2; }
+.h3__notes span { color: #B9B0A2; font-size: 13px; line-height: 1.3; }
 .h3__hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); color: #8F877B; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; transition: opacity .3s; }
 .h3__next { background: #211E1B; color: #B9B0A2; padding: 64px var(--pad); text-align: center; }
 @media (max-width: 900px) {
   .h3__stick { grid-template-columns: 1fr; grid-template-rows: 50svh 1fr; align-items: start; gap: 8px; padding-top: 64px; }
-  .h3__stage { order: -1; } .h3__stage canvas { height: 50svh; }
+  .h3__stage { order: -1; } .h3__pic { height: 50svh; }
+  .h3__notes strong { font-size: 12px; } .h3__notes span { display: none; } .h3__notes li { max-width: 30%; }
   .h3__text { min-height: 0; height: 100%; }
   .h3__a, .h3__b { align-content: start; gap: 14px; }
   .h3__a h1 { font-size: 34px; }
-  .h3__layers li { padding: 9px 0; grid-template-columns: 70px 1fr; } .h3__layers b { font-size: 22px; } .h3__layers span { display: none; }
   .h3__hint { display: none; }
 }
 </style>
@@ -65,15 +70,25 @@ body { background: #161311; }
       </div>
       <div class="h3__b" id="h3b">
         <h2>Что внутри</h2>
-        <ul class="h3__layers" id="h3l">
-          <li><b>20 мм</b><strong>Кело, лицевая сторона</strong><span>Доски подбирают по рисунку сразу на всю дверь.</span></li>
-          <li><b>40 мм</b><strong>Каркас из сухой сосны</strong><span>Брусок 90 × 40 на шип-паз. Бруски стоят точно под зазорами.</span></li>
-          <li><b>внутри</b><strong>Утеплитель</strong><span>Пеноплекс или минеральная вата — на ваш выбор.</span></li>
-          <li><b>20 мм</b><strong>Кело, вторая сторона</strong><span>Полотно в сборе — 80 мм.</span></li>
-        </ul>
+        <p class="lead" style="color:#CFC6B8">Четыре слоя, полотно в сборе — 80 мм. Каркас и утеплитель не видны снаружи, но именно они держат геометрию и тепло.</p>
       </div>
     </div>
-    <div class="h3__stage"><div class="h3__glow"></div><canvas id="h3c" width="640" height="800" role="img" aria-label="Дверь из кело разбирается на слои: доски кело, каркас из сосны, утеплитель"></canvas></div>
+    <div class="h3__stage"><div class="h3__glow"></div>
+      <div class="h3__pic">
+        <canvas id="h3c" width="640" height="800" role="img" aria-label="Дверь из кело разбирается на слои: доски кело, каркас из сосны, утеплитель"></canvas>
+        <svg class="h3__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <g data-k="0"><path d="M14.5 17V9.5"/><ellipse cx="14.5" cy="17" rx=".9" ry=".72"/></g>
+          <g data-k="1"><path d="M50 15.5V9.5"/><ellipse cx="50" cy="15.5" rx=".9" ry=".72"/></g>
+          <g data-k="2"><path d="M33 82V89.5"/><ellipse cx="33" cy="82" rx=".9" ry=".72"/></g>
+          <g data-k="3"><path d="M76 83V89.5"/><ellipse cx="76" cy="83" rx=".9" ry=".72"/></g>
+        </svg>
+        <ul class="h3__notes" id="h3l">
+          <li style="left:3%;bottom:91.5%"><strong>Доска кело</strong><span>20 мм, шлифованная, лицевая сторона</span></li>
+          <li style="left:40%;bottom:91.5%"><strong>Каркас</strong><span>строганая сосна 90 × 40, шип-паз</span></li>
+          <li style="left:22%;top:91%"><strong>Утеплитель</strong><span>пеноплекс или минеральная вата</span></li>
+          <li style="left:65%;top:91%"><strong>Доска кело</strong><span>20 мм, вторая сторона</span></li>
+        </ul>
+      </div></div>
     <div class="h3__hint" id="h3h">Листайте — посмотрите, что внутри</div>
   </div>
 </section>
@@ -83,7 +98,7 @@ body { background: #161311; }
 <script>
 (function () {
   const N = 36, sec = document.getElementById('h3'), cv = document.getElementById('h3c'), cx = cv.getContext('2d');
-  const A = document.getElementById('h3a'), B = document.getElementById('h3b'), hint = document.getElementById('h3h'), li = [...document.querySelectorAll('#h3l li')];
+  const A = document.getElementById('h3a'), B = document.getElementById('h3b'), hint = document.getElementById('h3h'), li = [...document.querySelectorAll('#h3l li')], ln = [...document.querySelectorAll('.h3__lines g')];
   const im = []; let cur = -1;
   for (let i = 0; i < N; i++) { const g = new Image(); g.src = '../img/seq/h/' + String(i).padStart(2, '0') + '.webp'; g.onload = () => { if (i === 0 || i === want) draw(want, true); }; im.push(g); }
   let want = 0;
@@ -94,9 +109,9 @@ body { background: #161311; }
     want = Math.round(cl((p - .06) / .74) * (N - 1)); draw(want);
     A.style.opacity = cl(1 - (p - .05) / .12); A.style.pointerEvents = p > .15 ? 'none' : '';
     B.style.opacity = cl((p - .2) / .12); hint.style.opacity = p > .04 ? 0 : 1;
-    li.forEach((el, k) => el.classList.toggle('is-on', p > .32 + k * .13));
+    li.forEach((el, k) => { const on = p > .80 + k * .045; el.classList.toggle('is-on', on); ln[k].classList.toggle('is-on', on); });
   }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sec.style.height = 'auto'; want = N - 1; B.style.position = A.style.position = 'static'; B.style.opacity = 1; li.forEach(el => el.classList.add('is-on')); draw(want); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sec.style.height = 'auto'; want = N - 1; B.style.position = A.style.position = 'static'; B.style.opacity = 1; li.forEach(el => el.classList.add('is-on')); ln.forEach(el => el.classList.add('is-on')); draw(want); return; }
   let t = false; addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; frame(); }); } }, { passive: true });
   addEventListener('resize', frame); frame();
 })();
