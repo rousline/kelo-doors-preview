@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261202232119">
+<link rel="stylesheet" href="styles.css?v=20261202234611">
 <style>
 /* Набросок главной: текст слева листается как обычная страница, дверь из Blender справа стоит на месте.
    Пока листаешь — дверь вращается; на разделе «Что внутри» разлетается на слои; затем крупный план с выносками. */
@@ -40,9 +40,18 @@ body { background: #161311; color: #EEE7DB; }
 .hx__notes li.is-on { opacity: 1; transform: none; }
 .hx__notes strong { color: #F3EDE2; font-size: 16px; font-weight: 600; line-height: 1.2; }
 .hx__notes span { color: #B9B0A2; font-size: 13px; line-height: 1.3; }
-.hx__notes--b li { background: rgba(22, 19, 17, .78); padding: 8px 12px; border-left: 2px solid #CDA871; max-width: 44%; }
+.hx__notes--b li { background: rgba(22, 19, 17, .8); padding: 6px 10px; max-width: 40%; translate: 0 -50%; }
+.hx__notes--b li.hx__tag { translate: none; }
+.hx__lines--b { z-index: 1; } .hx__notes--b { position: absolute; inset: 0; z-index: 2; }
+.hx__lines--b ellipse.ring { fill: none; stroke: #CDA871; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .hx__notes--b li.hx__tag { border: 0; padding: 4px 9px; } .hx__notes--b li.hx__tag span { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .hx__rest { --milk: #161311; --paper: #1C1815; } .hx__rest .block--dark { background: #0F0D0B; }
+.prodv { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.prodv__video video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.prodv__text { display: grid; gap: 18px; } .prodv__text ol { list-style: none; margin: 8px 0 0; padding: 0; }
+.prodv__text li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
+.prodv__text li b { font-weight: 600; } .prodv__text li span { color: var(--ink-soft); }
+@media (max-width: 900px) { .prodv { grid-template-columns: 1fr; } }
 .hm { background: #161311; padding: clamp(64px, 9vw, 128px) 0; }
 .hm__head { max-width: 1320px; margin: 0 auto clamp(24px, 4vw, 48px); padding: 0 var(--pad); display: grid; gap: 14px; }
 .hm__head h2 { color: #F3EDE2; } .hm__head p { color: #B9B0A2; }
@@ -63,7 +72,7 @@ body { background: #161311; color: #EEE7DB; }
   .hx__build > div { top: calc(46svh + 16px); }
   .hx__text h1 { font-size: 34px; }
   .hx__notes strong { font-size: 12px; } .hx__notes span { display: none; } .hx__notes li { max-width: 32%; }
-  .hx__notes--b li { padding: 4px 7px; }
+  .hx__notes--b li { padding: 3px 6px; max-width: 46%; }
 }
 </style>
 </head>
@@ -124,23 +133,24 @@ body { background: #161311; color: #EEE7DB; }
       </ul>
       <img id="hxclose" src="../img/seq/close.webp" alt="Крупный план: доска кело с серой заболонью по кромке, утеплитель и брусок каркаса">
       <ul class="hx__notes hx__notes--b" id="hxnb">
-        <li style="left:4%;top:33%"><strong>Доска кело</strong><span>шлифованная, по кромке — серая заболонь</span></li>
-        <li style="left:36%;top:63%"><strong>Утеплитель</strong><span>в каждой ячейке каркаса</span></li>
-        <li style="left:54%;top:14%"><strong>Каркас</strong><span>строганая сосна, брусок под каждым зазором</span></li>
+        <li data-dot="20,40" style="left:4%;top:6%"><strong>Доска кело</strong><span>шлифованная, по кромке — серая заболонь</span></li>
+        <li data-dot="58,45" style="left:34%;top:14%"><strong>Утеплитель</strong><span>в каждой ячейке каркаса</span></li>
+        <li data-dot="86,50" style="left:64%;top:6%"><strong>Каркас</strong><span>строганая сосна, брусок под каждым зазором</span></li>
       </ul>
       <img id="hxp1" src="../img/seq/photo-end.webp" alt="Торец досок кело: годовые кольца, серая заболонь по краю">
       <ul class="hx__notes hx__notes--b" id="hxn1">
-        <li style="left:38%;top:36%"><strong>Торец доски</strong><span>годовые кольца: это массив, а не шпон</span></li>
-        <li style="left:6%;top:12%"><strong>Лицевая сторона</strong><span>строгана и отшлифована вручную</span></li>
+        <li data-dot="30,15" style="left:54%;top:6%"><strong>Лицевая сторона</strong><span>строгана и отшлифована вручную</span></li>
+        <li data-dot="56,42" style="left:62%;top:66%"><strong>Торец доски</strong><span>годовые кольца: это массив, а не шпон</span></li>
         <li class="hx__tag" style="right:3%;bottom:3%"><span>фото из мастерской</span></li>
       </ul>
       <img id="hxp2" src="../img/seq/photo-edge.webp" alt="Живая кромка доски кело крупным планом: серая выветренная поверхность и светлая сердцевина">
       <ul class="hx__notes hx__notes--b" id="hxn2">
-        <li style="left:8%;top:24%"><strong>Живая кромка</strong><span>такой её сделали десятилетия на корню</span></li>
-        <li style="left:4%;top:60%"><strong>Заболонь</strong><span>серая полоса вдоль кромки</span></li>
-        <li style="left:52%;top:72%"><strong>Сердцевина</strong><span>светлая, с живыми сучками</span></li>
+        <li data-dot="36,41" style="left:8%;top:12%"><strong>Живая кромка</strong><span>такой её сделали десятилетия на корню</span></li>
+        <li data-dot="22,62" style="left:6%;top:88%"><strong>Заболонь</strong><span>серая полоса вдоль кромки</span></li>
+        <li data-dot="72,64" style="left:56%;top:90%"><strong>Сердцевина</strong><span>светлая, с живыми сучками</span></li>
         <li class="hx__tag" style="right:3%;bottom:3%"><span>фото из мастерской</span></li>
       </ul>
+      <svg class="hx__lines hx__lines--b" id="hxlb" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
   </div>
 </main>
@@ -169,19 +179,34 @@ body { background: #161311; color: #EEE7DB; }
       <p>Двери здесь стоят и снаружи, и внутри: входные, в помывочную, в комнату отдыха. Наружная доска ничем не покрыта — это её естественный цвет.</p>
       <ul><li>Входные и межкомнатные двери</li><li>Наличники с живым краем</li><li>Откосы и доборы</li><li>Обшивка стен и потолка</li><li>Скамьи, полки, тумбы</li><li>Ограждение печи</li></ul>
     </div>
+    <p class="more"><a class="btn btn--ghost" href="works.html">Все работы</a></p>
+  </div>
+</section>
+
+<section class="block" id="production">
+  <div class="wrap prodv">
+    <div class="prodv__video"><video muted loop playsinline preload="metadata" poster="../img/film-poster.jpg" src="../img/film.mp4" aria-label="Мастерская: шлифовка, склейка и готовые двери из кело"></video></div>
+    <div class="prodv__text">
+      <h2>Производство</h2>
+      <p class="lead">Мастерская в Петрозаводске. Каждую дверь собирают вручную.</p>
+      <ol>
+        <li><b>Отбор</b><span>Доски подбирают по рисунку сразу на всю дверь.</span></li>
+        <li><b>Сушка</b><span>Камерная, до влажности 10–12 %.</span></li>
+        <li><b>Сборка</b><span>Каркас на шип-паз, клей и струбцины.</span></li>
+        <li><b>Шлифовка</b><span>Вручную, с сохранением живого края.</span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <section class="block" id="order">
   <div class="wrap">
     <div class="head"><h2>Как заказать</h2></div>
-    <ol class="steps">
+    <ol class="steps" style="grid-template-columns: repeat(4, 1fr)">
       <li>Оставьте заявку: имя и телефон</li>
-      <li>Уточним размеры, назначение двери и раскладку</li>
-      <li>Подготовим расчёт</li>
-      <li>Согласуем комплектацию</li>
-      <li>Изготовим дверь</li>
-      <li>Согласуем упаковку и доставку</li>
+      <li>Уточним размеры и раскладку, пришлём расчёт</li>
+      <li><span class="tbd" title="Порядок оплаты Андрей не назвал: предоплата или полная, по счёту от ООО или иначе — спросить">Оплата по счёту</span></li>
+      <li>Изготовим дверь, пришлём её фото и отправим</li>
     </ol>
   </div>
 </section>
@@ -237,13 +262,22 @@ body { background: #161311; color: #EEE7DB; }
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202232119"></script>
+<script src="../shared.js?v=20261202234611"></script>
 <script>
 (function () {
   const N = 96, TURN = 60, cv = document.getElementById('hxc'), cx = cv.getContext('2d');
   const hx = document.getElementById('hx'), build = document.getElementById('hx-build'), close = document.getElementById('hxclose');
   const la = [...document.querySelectorAll('#hxla g')], layers = ['hxclose', 'hxp1', 'hxp2'].map(i => document.getElementById(i));
   const notes = ['hxna', 'hxnb', 'hxn1', 'hxn2'].map(i => [...document.querySelectorAll('#' + i + ' li')]);
+  // линии выносок для крупных планов строятся из data-dot: точка на детали → левый край подписи
+  const lb = document.getElementById('hxlb'), linesB = [[], [], [], []];
+  notes.forEach((list, i) => list.forEach((el, j) => {
+    if (!el.dataset.dot) return;
+    const [dx, dy] = el.dataset.dot.split(',').map(Number), lx = parseFloat(el.style.left), ly = parseFloat(el.style.top);
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.innerHTML = `<path d="M${dx} ${dy}L${lx} ${ly}"/><ellipse cx="${dx}" cy="${dy}" rx=".75" ry=".6"/><ellipse class="ring" cx="${dx}" cy="${dy}" rx="1.7" ry="1.36"/>`;
+    lb.appendChild(g); linesB[i][j] = g;
+  }));
   const im = []; let cur = -1, want = 0;
   for (let i = 0; i < N; i++) { const g = new Image(); g.src = '../img/seq/hero/' + String(i).padStart(2, '0') + '.webp'; g.onload = () => { if (i === want) draw(want, true); }; im.push(g); }
   function draw(i, force) { if ((i === cur && !force) || !im[i].complete || !im[i].naturalWidth) return; cur = i; cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(im[i], 0, 0, cv.width, cv.height); }
@@ -260,7 +294,7 @@ body { background: #161311; color: #EEE7DB; }
     const fade = i => i === 0 ? 1 - cl((q - S[1] + .05) / .05) : cl((q - S[i] + .05) / .05) * (i < 3 ? 1 - cl((q - S[i + 1] + .05) / .05) : 1);
     cv.style.opacity = q < S[0] ? 1 : fade(0);
     layers.forEach((el, i) => { el.style.opacity = fade(i + 1); });
-    notes.forEach((list, i) => list.forEach((el, j) => el.classList.toggle('is-on', k === i && q > S[i] + .02 + j * .025)));
+    notes.forEach((list, i) => list.forEach((el, j) => { const on = k === i && q > S[i] + .02 + j * .025; el.classList.toggle('is-on', on); if (linesB[i][j]) linesB[i][j].classList.toggle('is-on', on); }));
     la.forEach((el, j) => el.classList.toggle('is-on', k === 0 && q > S[0] + .02 + j * .025));
   }
   let t = false; addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; frame(); }); } }, { passive: true });
@@ -269,8 +303,14 @@ body { background: #161311; color: #EEE7DB; }
 // Ряд моделей: ролики играют, только пока видны
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 });
-  document.querySelectorAll('.hm__it video').forEach(v => io.observe(v));
+  // ролики играют, только пока видны; четыре двери стартуют по очереди, чтобы крутиться вразнобой, а не строем
+  const row = [...document.querySelectorAll('.hm__it video')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target, i = row.indexOf(v);
+    if (!e.isIntersecting) { clearTimeout(v._t); v.pause(); return; }
+    v._t = setTimeout(() => v.play().catch(() => {}), v.dataset.on || i < 0 ? 0 : i * 900); v.dataset.on = 1;
+  }), { threshold: .25 });
+  document.querySelectorAll('.hm__it video, .prodv video').forEach(v => io.observe(v));
 })();
 </script>
 </body>
