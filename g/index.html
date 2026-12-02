@@ -19,7 +19,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/favicon-180.png">
-<link rel="stylesheet" href="styles.css?v=20261202164954">
+<link rel="stylesheet" href="styles.css?v=20261202193332">
 </head>
 <body>
 <div class="proto"><span>Прототип, гибрид: состав и светлая гамма по брифу, фильм и история объекта из варианта В. Тема переключается значком справа в шапке.</span></div>
@@ -34,10 +34,11 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <a href="#production">Производство</a>
       <a href="#contacts">Контакты</a>
     </nav>
+    <a class="top__tel" href="tel:+79110506583">+7 911 050-65-83</a>
     <a class="btn" href="#ask">Оставить заявку</a>
     <button type="button" id="theme" class="tgl"><svg class="tgl__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tgl__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
     <button type="button" class="tgl burger" id="menu-btn" aria-label="Все разделы" title="Все разделы" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav class="menu" id="menu" aria-label="Все разделы" hidden><a href="doors.html">Двери</a><a href="#works">Наши работы</a><a href="#kelo">О кело</a><a href="#production">Производство</a><a href="products.html">Другие изделия</a><a href="#partners">Партнёрам</a><a href="delivery.html">Доставка и заказ</a><a href="journal.html">Блог</a><a href="#contacts">Контакты</a></nav>
+    <nav class="menu" id="menu" aria-label="Все разделы" hidden><a href="doors.html">Двери</a><a href="#works">Наши работы</a><a href="#kelo">О кело</a><a href="#production">Производство</a><a href="products.html">Другие изделия</a><a href="#partners">Партнёрам</a><a href="delivery.html">Доставка и заказ</a><a href="journal.html">Блог</a><a href="#contacts">Контакты</a><a href="tel:+79110506583">+7 911 050-65-83</a></nav>
   </div>
 </header>
 
@@ -50,7 +51,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <p class="lead">Изготавливаем двери из сухостойной северной сосны для загородных домов, бань и авторских интерьеров.</p>
       <div class="cine__row">
         <a class="btn" href="#doors">Выбрать дверь</a>
-        <span>от 47 000 ₽ за <span class="tbd" title="В брифе цена за полотно с коробкой, на прайс-карточке — только за полотно">полотно с коробкой</span></span>
+        <span>от 47 000 ₽ за полотно, коробка в подарок</span>
       </div>
     </div>
   </div>
@@ -61,7 +62,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
 <section class="block block--paper" id="doors" style="padding-inline: 0">
   <div class="wrap hall__head">
     <div class="head" style="margin: 0"><h2>Двери</h2><p class="lead">Горизонтальная или вертикальная раскладка, стандартный размер или индивидуальное исполнение.</p></div>
-    <span class="hall__hint">Листайте вбок — шесть моделей</span>
+    <span class="hall__hint">Листайте вбок — восемь моделей</span>
   </div>
   <div class="hall" id="hall" tabindex="0" aria-label="Модели дверей, прокручивается вбок"></div>
   <div class="wrap"><p class="more"><a class="btn btn--ghost" href="doors.html">Каталог с фильтрами</a></p></div>
@@ -102,35 +103,35 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   </div>
 </section>
 
-<section class="block" id="build">
-  <div class="wrap build">
-    <div>
-      <div class="head"><h2>Конструкция</h2>
-      <p class="lead">Каркас из сухой сосны, с двух сторон — облицовка из досок кело. Доски подбирают по рисунку, клеят и шлифуют вручную.</p></div>
-      <svg class="section-svg" viewBox="-46 0 566 214" role="img" aria-label="Горизонтальный разрез двери: коробка 50 на 100 миллиметров, полотно из трёх слоёв — облицовка кело, каркас из сухой сосны, облицовка кело">
-        <g font-family="Manrope, sans-serif" font-size="15" text-anchor="middle">
-          <rect x="10" y="50" width="44" height="112" fill="#C8A678"/><rect x="466" y="50" width="44" height="112" fill="#C8A678"/>
-          <rect x="62" y="60" width="396" height="26" style="fill: var(--sapwood)"/><rect x="62" y="126" width="396" height="26" style="fill: var(--sapwood)"/>
-          <rect x="62" y="86" width="396" height="40" fill="#C8A678"/>
-          <g style="fill: var(--paper)"><text x="260" y="78">облицовка кело</text><text x="260" y="144">облицовка кело</text></g>
-          <text x="260" y="111" fill="#2A2622">каркас из сухой сосны</text>
-          <g style="fill: var(--graphite)">
-            <text x="32" y="30">50</text>
-            <text x="-12" y="111" text-anchor="end">100</text>
-            <text x="260" y="206">полотно 700, 800 или 900 мм</text>
-          </g>
-          <path d="M62 180h396M62 172v16M458 172v16M10 38h44M10 32v12M54 32v12M-4 50v112M-10 50h12M-10 162h12" style="stroke: var(--graphite)" stroke-width="1.5" fill="none"/>
-        </g>
-      </svg>
+<section class="asm" id="build">
+  <div class="asm__stick">
+    <div class="wrap asm__in">
+      <div class="asm__stage"><svg id="asm-svg" viewBox="-70 -62 370 596" role="img" aria-label="Дверь по слоям: каркас из сосны, доски кело с двух сторон, утеплитель внутри, коробка"></svg></div>
+      <div class="asm__text">
+        <h2>Как собрана дверь</h2>
+        <ol class="asm__steps">
+          <li class="is-on"><b>Каркас</b><span>Сухая сосна, влажность 10–12 %. Доску строгают до 90 × 40 мм, собирают на шип-паз и клей, стягивают струбцинами.</span></li>
+          <li><b>Первая сторона</b><span>Доски кело толщиной 20 мм подбирают по рисунку сразу на всю дверь. Бруски каркаса стоят точно под зазорами — просветов нет.</span></li>
+          <li><b>Утеплитель</b><span>Внутрь — пеноплекс или минеральная вата, на ваш выбор.</span></li>
+          <li><b>Вторая сторона</b><span>Закрываем так же и шлифуем вручную. Трещины и сучки оставляем или заливаем смолой, светлой или чёрной. Полотно — 80 мм.</span></li>
+          <li><b>Коробка</b><span>Массив сосны 100 × 50 мм с выборкой под полотно. Петли и замок врезают при установке.</span></li>
+        </ol>
+      </div>
     </div>
-    <table class="spec">
-      <tr><th>Размер полотна</th><td>700, 800, 900 × 2000 мм; нестандартные — по расчёту</td></tr>
+  </div>
+</section>
+
+<section class="block" id="spec" style="padding-top: clamp(24px, 4vw, 56px)">
+  <div class="wrap">
+    <table class="spec" style="max-width: 820px">
+      <tr><th>Размер полотна</th><td>700, 800, 900 × 2000 мм; нестандартные — по расчёту, +20 %</td></tr>
       <tr><th>Высота по коробке</th><td><span class="tbd" title="В брифе около 2080, в видео проём 2060">около 2080 мм</span></td></tr>
-      <tr><th>Толщина полотна</th><td>около 80 мм</td></tr>
-      <tr><th>Коробка</th><td>50 × 100 мм</td></tr>
-      <tr><th>Облицовка</th><td><span class="tbd" title="В брифе два варианта: 20–25 или 40–45 мм">доска кело, толщина уточняется</span></td></tr>
+      <tr><th>Толщина полотна</th><td>80 мм: кело 20 + каркас 40 + кело 20</td></tr>
+      <tr><th>Каркас</th><td>сосна 90 × 40 мм, шип-паз</td></tr>
+      <tr><th>Утеплитель</th><td>пеноплекс или минеральная вата</td></tr>
+      <tr><th>Коробка</th><td>сосна 50 × 100 мм</td></tr>
       <tr><th>Покрытие</th><td>без покрытия или масло — по согласованию</td></tr>
-      <tr><th>Входное исполнение</th><td>утепление и терморазрыв — отдельное согласование</td></tr>
+      <tr><th>Входное исполнение</th><td>отдельное согласование</td></tr>
     </table>
   </div>
 </section>
@@ -178,7 +179,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
     <div class="head"><h2>Частые вопросы</h2></div>
     <div class="faq">
       <details><summary>Можно ли заказать нестандартный размер?</summary><p>Да, индивидуальные размеры возможны. Для расчёта потребуются габариты и назначение двери.</p></details>
-      <details><summary>Что входит в базовую стоимость?</summary><p>По текущему прайсу — дверное полотно и коробка. Фурнитура, доставка и монтаж рассчитываются отдельно, если не указано иное.</p></details>
+      <details><summary>Что входит в базовую стоимость?</summary><p>Дверное полотно; коробка при покупке полотна — в подарок. Фурнитура, наличники и доборы, доставка и монтаж считаются отдельно.</p></details>
       <details><summary>Сколько занимает изготовление?</summary><p>Ориентировочно 2–4 недели после согласования заказа. Точный срок подтверждаем перед оплатой.</p></details>
       <details><summary>Можно ли заказать отделку в одном стиле с дверью?</summary><p>Да, доступны дополнительные изделия из кело: наличники, доборы, подоконники и элементы обшивки.</p></details>
       <details><summary>Можно ли работать по проекту архитектора?</summary><p>Да. Пришлите размеры, чертежи и описание проекта для предварительного расчёта.</p></details>
@@ -199,8 +200,8 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <div class="contacts" id="contacts">
         <p>Производство — Петрозаводск, Карелия.</p>
         <ul class="contacts__list">
-          <li><span class="contacts__ic" title="Телефон"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.500 5.5a2 2 0 0 1 2-2z"/></svg><span class="sr">Телефон</span></span><a class="tbd" title="Взято из шапки Instagram @dveri_iz_kelo 02.12.2026 — подтвердить у Андрея, что на сайт ставим именно это; почту добавить" href="tel:+79110506583">+7 911 050-65-83</a></li>
-          <li><span class="contacts__ic" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 2.5 11.2l6 2.1M21 4l-3.2 15.5-9.300-6.200M21 4 8.500 13.300v5.200l3.100-3.100"/></svg><span class="sr">Telegram</span></span><a class="tbd" title="Взято из шапки Instagram @dveri_iz_kelo 02.12.2026 — подтвердить у Андрея, что на сайт ставим именно это; почту добавить" href="https://t.me/dveri_iz_kelo">@dveri_iz_kelo</a></li>
+          <li><span class="contacts__ic" title="Телефон"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.500 5.5a2 2 0 0 1 2-2z"/></svg><span class="sr">Телефон</span></span><a href="tel:+79110506583">+7 911 050-65-83</a></li>
+          <li><span class="contacts__ic" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 2.5 11.2l6 2.1M21 4l-3.2 15.5-9.300-6.200M21 4 8.500 13.300v5.200l3.100-3.100"/></svg><span class="sr">Telegram</span></span><a href="https://t.me/dveri_iz_kelo">@dveri_iz_kelo</a></li>
           <li><span class="contacts__ic" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg><span class="sr">Instagram</span></span><a href="https://www.instagram.com/dveri_iz_kelo" target="_blank" rel="noopener">@dveri_iz_kelo</a></li>
         </ul>
       </div>
@@ -224,7 +225,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202164954"></script>
+<script src="../shared.js?v=20261202193332"></script>
 <script>
 document.getElementById('hall').innerHTML = Object.keys(MODELS).map(id => {
   const m = MODELS[id];
@@ -245,6 +246,7 @@ btn.addEventListener('click', () => set(film.paused));
 function paint(){var t=r.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{sessionStorage.setItem('kk-theme',r.dataset.theme)}catch(e){};paint()});paint()})();
 </script>
-<script src="menu.js?v=20261202164954"></script>
+<script src="build.js?v=20261202193332"></script>
+<script src="menu.js?v=20261202193332"></script>
 </body>
 </html>

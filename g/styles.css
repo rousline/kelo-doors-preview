@@ -1,6 +1,6 @@
 /* Гибрид: каркас и светлая гамма варианта А (по брифу) + фильм, ряд дверей и история объекта из В.
    Две темы на одной вёрстке: светлая (по умолчанию) и тёмная — html[data-theme="dark"]. */
-@import url("../a/styles.css?v=20261202164954");
+@import url("../a/styles.css?v=20261202193332");
 h1, h2 { font-family: "Tenor Sans", "Manrope", sans-serif; font-weight: 400; letter-spacing: -0.01em; }
 h1 { font-size: clamp(40px, 6vw, 84px); line-height: 1.04; }
 .buy h1 { font-size: clamp(34px, 3.6vw, 52px); }
@@ -139,3 +139,37 @@ a.post:hover .post__pic img { filter: brightness(.94); }
 .contacts__list .contacts__ic { display: grid; place-items: center; width: 24px; height: 24px; opacity: .8; font-size: inherit; }
 .contacts__ic svg { width: 22px; height: 22px; }
 .contacts__list .sr { opacity: 1; }
+
+/* Сборка двери при прокрутке (build.js). Без скрипта и при «меньше движения» — обычный блок без липкой сцены */
+.asm__stick { padding-block: clamp(56px, 8vw, 112px) clamp(24px, 3vw, 40px); }
+.asm--live { height: 420vh; }
+.asm--live .asm__stick { position: sticky; top: 68px; height: calc(100vh - 68px); height: calc(100svh - 68px); padding-block: 0; display: grid; align-items: center; overflow: hidden; }
+.asm__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; width: 100%; }
+.asm__stage svg { display: block; width: 100%; height: min(80vh, 760px); }
+.asm__steps { list-style: none; margin: clamp(20px, 3vw, 36px) 0 0; padding: 0; }
+.asm__steps li { display: grid; gap: 6px; padding: 15px 0; border-top: 1px solid var(--line); transition: opacity .3s; }
+.asm__steps b { font-size: 20px; font-weight: 600; }
+.asm__steps span { color: var(--ink-soft); font-size: 16px; max-width: 30em; }
+.asm--live .asm__steps li { opacity: .3; }
+.asm--live .asm__steps li.is-on { opacity: 1; }
+#asm-svg polygon { stroke: rgba(46, 34, 22, .4); stroke-width: .6; stroke-linejoin: round; }
+.asm-pine { fill: #DCC39A; } .asm-pine.asm-top { fill: #EAD7B5; } .asm-pine.asm-side { fill: #B79C72; }
+.asm-kelo.k1 { fill: #B58E5F; } .asm-kelo.k2 { fill: #C19C6C; } .asm-kelo.k3 { fill: #A98356; }
+.asm-kelo.asm-top { fill: #D0AE80; } .asm-kelo.asm-side { fill: #8C6B44; }
+.asm-fill { fill: #EFEADF; }
+#asm-svg { overflow: visible; }
+#asm-svg .asm-sap { fill: #7F8C92; fill-opacity: .5; stroke: none; }
+html[data-theme="dark"] .asm-fill { fill: #6A6257; }
+@media (max-width: 980px) {
+  .asm__in { grid-template-columns: 1fr; gap: 8px; }
+  .asm--live .asm__stick { height: calc(100svh - 68px - 62px); align-items: start; padding-top: 14px; }
+  .asm__stage svg { height: 46vh; height: 46svh; }
+  .asm__text h2 { font-size: 26px; }
+  .asm__steps { margin-top: 12px; }
+  .asm--live .asm__steps li { display: none; opacity: 1; }
+  .asm--live .asm__steps li.is-on { display: grid; }
+}
+
+/* Телефон в шапке: на широком экране рядом с кнопкой, на узком — последней строкой меню */
+.top__tel { display: none; white-space: nowrap; text-decoration: none; font-size: 15px; font-weight: 600; }
+@media (min-width: 1200px) { .top__tel { display: block; } .top__in { gap: 22px; } .nav { gap: 20px; } }

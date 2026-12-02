@@ -19,7 +19,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/favicon-180.png">
-<link rel="stylesheet" href="styles.css?v=20261202164954">
+<link rel="stylesheet" href="styles.css?v=20261202193332">
 </head>
 <body>
 <div class="proto"><span>Прототип, гибрид: каталог. Фильтры работают, тема переключается значком справа в шапке.</span></div>
@@ -33,10 +33,11 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <a href="index.html#production">Производство</a>
       <a href="index.html#contacts">Контакты</a>
     </nav>
+    <a class="top__tel" href="tel:+79110506583">+7 911 050-65-83</a>
     <a class="btn" href="index.html#ask">Оставить заявку</a>
     <button type="button" id="theme" class="tgl"><svg class="tgl__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tgl__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
     <button type="button" class="tgl burger" id="menu-btn" aria-label="Все разделы" title="Все разделы" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav class="menu" id="menu" aria-label="Все разделы" hidden><a href="doors.html">Двери</a><a href="index.html#works">Наши работы</a><a href="index.html#kelo">О кело</a><a href="index.html#production">Производство</a><a href="products.html">Другие изделия</a><a href="index.html#partners">Партнёрам</a><a href="delivery.html">Доставка и заказ</a><a href="journal.html">Блог</a><a href="index.html#contacts">Контакты</a></nav>
+    <nav class="menu" id="menu" aria-label="Все разделы" hidden><a href="doors.html">Двери</a><a href="index.html#works">Наши работы</a><a href="index.html#kelo">О кело</a><a href="index.html#production">Производство</a><a href="products.html">Другие изделия</a><a href="index.html#partners">Партнёрам</a><a href="delivery.html">Доставка и заказ</a><a href="journal.html">Блог</a><a href="index.html#contacts">Контакты</a><a href="tel:+79110506583">+7 911 050-65-83</a></nav>
   </div>
 </header>
 
@@ -44,7 +45,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   <div class="page-head">
     <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> / Двери</nav>
     <h1>Двери из кело</h1>
-    <p class="lead">Цена указана за полотно с коробкой, без фурнитуры, монтажа и доставки. Нестандартный размер — ориентировочно +20 %.</p>
+    <p class="lead">Цена указана за полотно, без фурнитуры, монтажа и доставки. Коробка при покупке полотна — в подарок. Нестандартный размер — ориентировочно +20 %.</p>
   </div>
 
   <form class="filters" id="filters" aria-label="Фильтры каталога">
@@ -58,6 +59,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <label class="chip"><input type="radio" name="layout" value="" checked><span>Любая</span></label>
       <label class="chip"><input type="radio" name="layout" value="Горизонтальная"><span>Горизонтальная</span></label>
       <label class="chip"><input type="radio" name="layout" value="Вертикальная"><span>Вертикальная</span></label>
+      <label class="chip"><input type="radio" name="layout" value="Комбинированная"><span>Комбинированная</span></label>
       <label class="chip"><input type="radio" name="layout" value="Со стеклом"><span>Со стеклом</span></label>
     </fieldset>
     <fieldset><legend>Ширина</legend>
@@ -80,7 +82,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202164954"></script>
+<script src="../shared.js?v=20261202193332"></script>
 <script>
 const f = document.getElementById('filters'), list = document.getElementById('list'), empty = document.getElementById('empty');
 function draw() {
@@ -102,6 +104,6 @@ f.addEventListener('change', draw); draw();
 function paint(){var t=r.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{sessionStorage.setItem('kk-theme',r.dataset.theme)}catch(e){};paint()});paint()})();
 </script>
-<script src="menu.js?v=20261202164954"></script>
+<script src="menu.js?v=20261202193332"></script>
 </body>
 </html>

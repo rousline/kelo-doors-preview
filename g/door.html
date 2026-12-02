@@ -19,7 +19,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/favicon-180.png">
-<link rel="stylesheet" href="styles.css?v=20261202164954">
+<link rel="stylesheet" href="styles.css?v=20261202193332">
 </head>
 <body>
 <div class="proto"><span>Прототип, гибрид: карточка двери. Цена пересчитывается по ширине, тема переключается значком справа в шапке.</span></div>
@@ -33,10 +33,11 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <a href="index.html#production">Производство</a>
       <a href="index.html#contacts">Контакты</a>
     </nav>
+    <a class="top__tel" href="tel:+79110506583">+7 911 050-65-83</a>
     <a class="btn" href="#calc">Оставить заявку</a>
     <button type="button" id="theme" class="tgl"><svg class="tgl__moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="tgl__sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
     <button type="button" class="tgl burger" id="menu-btn" aria-label="Все разделы" title="Все разделы" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav class="menu" id="menu" aria-label="Все разделы" hidden><a href="doors.html">Двери</a><a href="index.html#works">Наши работы</a><a href="index.html#kelo">О кело</a><a href="index.html#production">Производство</a><a href="products.html">Другие изделия</a><a href="index.html#partners">Партнёрам</a><a href="delivery.html">Доставка и заказ</a><a href="journal.html">Блог</a><a href="index.html#contacts">Контакты</a></nav>
+    <nav class="menu" id="menu" aria-label="Все разделы" hidden><a href="doors.html">Двери</a><a href="index.html#works">Наши работы</a><a href="index.html#kelo">О кело</a><a href="index.html#production">Производство</a><a href="products.html">Другие изделия</a><a href="index.html#partners">Партнёрам</a><a href="delivery.html">Доставка и заказ</a><a href="journal.html">Блог</a><a href="index.html#contacts">Контакты</a><a href="tel:+79110506583">+7 911 050-65-83</a></nav>
   </div>
 </header>
 
@@ -62,9 +63,9 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       </form>
       <div class="incl">
         <div><span>Полотно</span><span>в цене</span></div>
-        <div><span class="tbd" title="В брифе коробка входит в цену, на прайс-карточке — «в подарок», отдельно от 7 500 ₽">Коробка 50 × 100</span><span>в цене</span></div>
-        <div><span>Ручка, петли, замок</span><span>отдельно</span></div>
-        <div><span>Наличники и доборы</span><span>отдельно, по метражу</span></div>
+        <div><span>Коробка 50 × 100</span><span>в подарок</span></div>
+        <div><span>Ручка, петли, замок</span><span>отдельно, врезка при установке</span></div>
+        <div><span>Откосы и доборы</span><span>отдельно, 700–1 000 ₽ за метр</span></div>
         <div><span>Доставка и монтаж</span><span>отдельно</span></div>
         <div><span class="tbd" title="Срок из брифа, подтвердить">Срок изготовления</span><span>2–4 недели</span></div>
         <div><span class="tbd" title="Из видео: дверь 80 — проём 88, дверь 90 — проём 98, высота 206 см. Подтвердить и для 70">Проём под эту дверь</span><span id="hole"></span></div>
@@ -94,7 +95,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <label class="field full">Комментарий<textarea name="note" placeholder="Если удобно — размеры проёма и куда дверь: баня, дом, входная"></textarea></label>
       <label class="check full"><input type="checkbox" required><span>Согласен на обработку персональных данных. <a href="privacy.html#consent">Текст согласия</a> и <a href="privacy.html">политика обработки</a>.</span></label>
       <button class="btn full" type="submit">Свяжитесь со мной</button>
-      <p class="form__alt full">Или напишите сами: <span class="tbd" title="Контакты из шапки Instagram @dveri_iz_kelo — подтвердить у Андрея"><a href="https://t.me/dveri_iz_kelo">Telegram</a> · <a href="tel:+79110506583">+7 911 050-65-83</a></span></p>
+      <p class="form__alt full">Или напишите сами: <a href="https://t.me/dveri_iz_kelo">Telegram</a> · <a href="tel:+79110506583">+7 911 050-65-83</a></p>
     </form>
   </div>
 </section>
@@ -107,7 +108,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202164954"></script>
+<script src="../shared.js?v=20261202193332"></script>
 <script>
 const q = new URLSearchParams(location.search);
 const id = MODELS[q.get('m')] ? q.get('m') : 'horizontal', m = MODELS[id];
@@ -123,13 +124,13 @@ document.title = m.name + ' — дверь из кело, ' + m.note.toLowerCase
 for (const [k, v] of [['name', m.name], ['crumb', m.name], ['text', m.text]]) document.getElementById(k).textContent = v;
 document.getElementById('f-model').value = m.name;
 const g = document.getElementById('gallery');
-g.innerHTML = GAL[id].length
+g.innerHTML = (GAL[id] || []).length
   ? GAL[id].map(([src, alt, wide]) => `<figure class="${wide ? 'g-wide' : ''}" style="margin:0"><img src="../img/${src}" alt="${alt}"></figure>`).join('')
   : `<div class="leaf__frame nophoto g-wide" style="aspect-ratio:4/3">Нужны фото готовой двери: общий вид, фактура, торец, коробка</div>`;
 const pick = document.getElementById('pick'), price = document.getElementById('price'), fw = document.getElementById('f-w');
 function show() {
   const w = +new FormData(pick).get('w'), p = w ? priceOf(id, w) : null;
-  if (!m.k) price.innerHTML = 'Цена по запросу<small>Рассчитываем по размерам и исполнению</small>';
+  if (!m.p) price.innerHTML = 'Цена по запросу<small>Рассчитываем по размерам и исполнению</small>';
   else if (!w) price.innerHTML = 'от ' + rub(Math.round(priceOf(id, 700) * 1.2)) + '<small>Нестандартный размер, ориентировочно +20 % к базовой цене</small>';
   else price.innerHTML = rub(p) + '<small>Полотно ' + w + ' × 2000 мм и коробка</small>';
   fw.value = w || '';
@@ -143,6 +144,6 @@ pick.addEventListener('change', show); show();
 function paint(){var t=r.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{sessionStorage.setItem('kk-theme',r.dataset.theme)}catch(e){};paint()});paint()})();
 </script>
-<script src="menu.js?v=20261202164954"></script>
+<script src="menu.js?v=20261202193332"></script>
 </body>
 </html>
