@@ -1,6 +1,6 @@
 /* Гибрид: каркас и светлая гамма варианта А (по брифу) + фильм, ряд дверей и история объекта из В.
    Две темы на одной вёрстке: светлая (по умолчанию) и тёмная — html[data-theme="dark"]. */
-@import url("../a/styles.css?v=20261202162735");
+@import url("../a/styles.css?v=20261202164446");
 h1, h2 { font-family: "Tenor Sans", "Manrope", sans-serif; font-weight: 400; letter-spacing: -0.01em; }
 h1 { font-size: clamp(40px, 6vw, 84px); line-height: 1.04; }
 .buy h1 { font-size: clamp(34px, 3.6vw, 52px); }
@@ -127,3 +127,8 @@ a.post:hover .post__pic img { filter: brightness(.94); }
 .contacts__list span { font-size: 14px; opacity: .65; }
 .contacts__list a { justify-self: start; font-size: 18px; text-decoration: none; padding: 6px 0; }
 .contacts__list a:hover { text-decoration: underline; }
+
+/* Знак: узкая K с вложенной руной — в шапке; клеймо в ромбе — в подвале */
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand__mark { width: 17px; height: 36px; flex: none; }
+.foot__stamp { display: block; width: 64px; height: 64px; margin: 0 0 16px -4px; color: var(--graphite); }
