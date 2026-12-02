@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Набросок: дверь-герой на первом экране — KELO KARELIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261202203140">
+<style>
+/* Набросок первого экрана: дверь из Blender на тёмном поле, при прокрутке разбирается на слои */
+body { background: #161311; }
+.h3 { height: 380vh; position: relative; }
+.h3__stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); gap: 24px; }
+.h3__stage { position: relative; height: 100%; display: grid; place-items: center; }
+.h3__stage canvas { height: min(92vh, 900px); height: min(92svh, 900px); aspect-ratio: 4 / 5; max-width: 100%; }
+.h3__glow { position: absolute; inset: 12% 8%; background: radial-gradient(closest-side, rgba(205, 168, 113, .16), transparent 70%); pointer-events: none; }
+.h3__text { position: relative; min-height: 420px; }
+.h3__a, .h3__b { position: absolute; inset: 0; display: grid; align-content: center; gap: 24px; transition: opacity .35s; }
+.h3__a h1 { color: #F3EDE2; font-size: clamp(40px, 5.2vw, 76px); }
+.h3__a .lead { color: #CFC6B8; }
+.h3__row { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; color: #CFC6B8; }
+.h3__a .btn { background: #EEE7DB; color: #211E1B; border-color: #EEE7DB; }
+.h3__b { opacity: 0; }
+.h3__b h2 { color: #F3EDE2; }
+.h3__layers { list-style: none; margin: 0; padding: 0; }
+.h3__layers li { display: grid; grid-template-columns: 96px 1fr; gap: 6px 18px; padding: 16px 0; border-top: 1px solid #423C35; opacity: .18; transition: opacity .35s; }
+.h3__layers li.is-on { opacity: 1; }
+.h3__layers b { font-family: "Tenor Sans", sans-serif; font-weight: 400; font-size: 30px; color: #CDA871; grid-row: span 2; }
+.h3__layers strong { color: #F3EDE2; font-size: 19px; font-weight: 600; }
+.h3__layers span { color: #B9B0A2; font-size: 15px; }
+.h3__hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); color: #8F877B; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; transition: opacity .3s; }
+.h3__next { background: #211E1B; color: #B9B0A2; padding: 64px var(--pad); text-align: center; }
+@media (max-width: 900px) {
+  .h3__stick { grid-template-columns: 1fr; grid-template-rows: 50svh 1fr; align-items: start; gap: 8px; padding-top: 64px; }
+  .h3__stage { order: -1; } .h3__stage canvas { height: 50svh; }
+  .h3__text { min-height: 0; height: 100%; }
+  .h3__a, .h3__b { align-content: start; gap: 14px; }
+  .h3__a h1 { font-size: 34px; }
+  .h3__layers li { padding: 9px 0; grid-template-columns: 70px 1fr; } .h3__layers b { font-size: 22px; } .h3__layers span { display: none; }
+  .h3__hint { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="proto"><span>Набросок: дверь из Blender как главный герой первого экрана. Листайте вниз — дверь разбирается на слои. Кадры пробные.</span><span><a href="index.html">К текущей главной</a></span></div>
+
+<main>
+<section class="h3" id="h3">
+  <div class="h3__stick">
+<header class="top" style="position: absolute; left: 0; right: 0; top: 0; background: transparent; border: 0; backdrop-filter: none; z-index: 3">
+  <div class="wrap top__in">
+    <a class="brand" href="index.html" style="color:#EEE7DB"><svg class="brand__mark" viewBox="25 8 40 84" aria-hidden="true"><defs><clipPath id="km"><rect x="25.5" y="8" width="38.5" height="84"/></clipPath></defs><g clip-path="url(#km)" fill="none" stroke="currentColor" stroke-width="5"><path d="M28 8V92"/><path d="M88 -13.91L28 50L88 113.91"/><path d="M104 -13.91L44 50L104 113.91"/></g></svg><span>KELO KARELIA</span></a>
+    <a class="top__tel" href="tel:+79110506583" style="margin-left:auto;color:#EEE7DB">+7 911 050-65-83</a>
+  </div>
+</header>
+    <div class="h3__text">
+      <div class="h3__a" id="h3a">
+        <h1>Двери из кело</h1>
+        <p class="lead">Сухостойная северная сосна, собранная вручную в Петрозаводске. Двух одинаковых дверей не бывает.</p>
+        <div class="h3__row"><a class="btn" href="doors.html">Выбрать дверь</a><span>от 47 000 ₽ за полотно, коробка в подарок</span></div>
+      </div>
+      <div class="h3__b" id="h3b">
+        <h2>Что внутри</h2>
+        <ul class="h3__layers" id="h3l">
+          <li><b>20 мм</b><strong>Кело, лицевая сторона</strong><span>Доски подбирают по рисунку сразу на всю дверь.</span></li>
+          <li><b>40 мм</b><strong>Каркас из сухой сосны</strong><span>Брусок 90 × 40 на шип-паз. Бруски стоят точно под зазорами.</span></li>
+          <li><b>внутри</b><strong>Утеплитель</strong><span>Пеноплекс или минеральная вата — на ваш выбор.</span></li>
+          <li><b>20 мм</b><strong>Кело, вторая сторона</strong><span>Полотно в сборе — 80 мм.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="h3__stage"><div class="h3__glow"></div><canvas id="h3c" width="640" height="800" role="img" aria-label="Дверь из кело разбирается на слои: доски кело, каркас из сосны, утеплитель"></canvas></div>
+    <div class="h3__hint" id="h3h">Листайте — посмотрите, что внутри</div>
+  </div>
+</section>
+<section class="h3__next"><p>Дальше — каталог: четыре модели в ряд, каждая поворачивается и открывается на своей странице.</p></section>
+</main>
+
+<script>
+(function () {
+  const N = 36, sec = document.getElementById('h3'), cv = document.getElementById('h3c'), cx = cv.getContext('2d');
+  const A = document.getElementById('h3a'), B = document.getElementById('h3b'), hint = document.getElementById('h3h'), li = [...document.querySelectorAll('#h3l li')];
+  const im = []; let cur = -1;
+  for (let i = 0; i < N; i++) { const g = new Image(); g.src = '../img/seq/h/' + String(i).padStart(2, '0') + '.webp'; g.onload = () => { if (i === 0 || i === want) draw(want, true); }; im.push(g); }
+  let want = 0;
+  function draw(i, force) { if ((i === cur && !force) || !im[i].complete || !im[i].naturalWidth) return; cur = i; cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(im[i], 0, 0, cv.width, cv.height); }
+  const cl = v => Math.max(0, Math.min(1, v));
+  function frame() {
+    const r = sec.getBoundingClientRect(), span = r.height - innerHeight, p = span > 0 ? cl(-r.top / span) : 0;
+    want = Math.round(cl((p - .06) / .74) * (N - 1)); draw(want);
+    A.style.opacity = cl(1 - (p - .05) / .12); A.style.pointerEvents = p > .15 ? 'none' : '';
+    B.style.opacity = cl((p - .2) / .12); hint.style.opacity = p > .04 ? 0 : 1;
+    li.forEach((el, k) => el.classList.toggle('is-on', p > .32 + k * .13));
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sec.style.height = 'auto'; want = N - 1; B.style.position = A.style.position = 'static'; B.style.opacity = 1; li.forEach(el => el.classList.add('is-on')); draw(want); return; }
+  let t = false; addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; frame(); }); } }, { passive: true });
+  addEventListener('resize', frame); frame();
+})();
+</script>
+</body>
+</html>
