@@ -1,6 +1,6 @@
 /* Гибрид: каркас и светлая гамма варианта А (по брифу) + фильм, ряд дверей и история объекта из В.
    Две темы на одной вёрстке: светлая (по умолчанию) и тёмная — html[data-theme="dark"]. */
-@import url("../a/styles.css?v=20261202162344");
+@import url("../a/styles.css?v=20261202162735");
 h1, h2 { font-family: "Tenor Sans", "Manrope", sans-serif; font-weight: 400; letter-spacing: -0.01em; }
 h1 { font-size: clamp(40px, 6vw, 84px); line-height: 1.04; }
 .buy h1 { font-size: clamp(34px, 3.6vw, 52px); }
@@ -117,3 +117,13 @@ a.post:hover .post__pic img { filter: brightness(.94); }
 .menu[hidden] { display: none; }
 .menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 9px; text-decoration: none; font-size: 16px; color: var(--graphite); }
 .menu a:hover, .menu a:focus-visible { background: color-mix(in srgb, var(--graphite) 8%, transparent); }
+
+/* Контакты столбиком */
+.contacts { margin-top: 28px; }
+.contacts p { margin: 0 0 12px; }
+.contacts__list { list-style: none; margin: 0; padding: 0; max-width: 380px; }
+.contacts__list li { display: grid; grid-template-columns: 112px 1fr; align-items: center; min-height: 50px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.contacts__list li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.contacts__list span { font-size: 14px; opacity: .65; }
+.contacts__list a { justify-self: start; font-size: 18px; text-decoration: none; padding: 6px 0; }
+.contacts__list a:hover { text-decoration: underline; }
