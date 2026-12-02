@@ -16,7 +16,7 @@
 if(q==='dark'||q==='light'){s=q;try{sessionStorage.setItem('kk-theme',q)}catch(e){}}
 document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)?'dark':'light')})();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261202054421">
+<link rel="stylesheet" href="styles.css?v=20261202130012">
 </head>
 <body>
 <div class="proto"><span>Прототип, гибрид: состав и светлая гамма по брифу, фильм и история объекта из варианта В. Тема переключается значком справа в шапке.</span></div>
@@ -191,7 +191,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
         <li>Пришлём расчёт и <span class="tbd" title="Андрей в роликах уже так делает: снимает готовые двери для заказчика. Подтвердить как правило">фото дверей, которые есть в мастерской</span>.</li>
         <li>После согласования изготовим или отгрузим готовую.</li>
       </ol>
-      <p id="contacts">Производство — Петрозаводск, Карелия.<br><span class="tbd" title="Телефон, почта и мессенджеры — добавить после согласования">Телефон и мессенджеры — добавим после согласования.</span></p>
+      <p id="contacts">Производство — Петрозаводск, Карелия.<br><span class="tbd" title="Телефон и Telegram взяты из шапки Instagram @dveri_iz_kelo 02.12.2026 — подтвердить у Андрея, что на сайт ставим именно их; почту добавить"><a href="tel:+79110506583">+7 911 050-65-83</a> · <a href="https://t.me/dveri_iz_kelo">Telegram</a></span></p>
     </div>
     <form class="form" data-proto>
       <label class="field">Имя<input name="name" autocomplete="name" required></label>
@@ -217,7 +217,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202054421"></script>
+<script src="../shared.js?v=20261202130012"></script>
 <script>
 document.getElementById('hall').innerHTML = Object.keys(MODELS).map(id => {
   const m = MODELS[id];
