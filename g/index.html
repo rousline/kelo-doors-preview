@@ -19,7 +19,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/favicon-180.png">
-<link rel="stylesheet" href="styles.css?v=20261202164446">
+<link rel="stylesheet" href="styles.css?v=20261202164954">
 </head>
 <body>
 <div class="proto"><span>Прототип, гибрид: состав и светлая гамма по брифу, фильм и история объекта из варианта В. Тема переключается значком справа в шапке.</span></div>
@@ -199,9 +199,9 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
       <div class="contacts" id="contacts">
         <p>Производство — Петрозаводск, Карелия.</p>
         <ul class="contacts__list">
-          <li><span>Телефон</span><a class="tbd" title="Взято из шапки Instagram @dveri_iz_kelo 02.12.2026 — подтвердить у Андрея, что на сайт ставим именно это; почту добавить" href="tel:+79110506583">+7 911 050-65-83</a></li>
-          <li><span>Telegram</span><a class="tbd" title="Взято из шапки Instagram @dveri_iz_kelo 02.12.2026 — подтвердить у Андрея, что на сайт ставим именно это; почту добавить" href="https://t.me/dveri_iz_kelo">@dveri_iz_kelo</a></li>
-          <li><span>Instagram</span><a href="https://www.instagram.com/dveri_iz_kelo" target="_blank" rel="noopener">@dveri_iz_kelo</a></li>
+          <li><span class="contacts__ic" title="Телефон"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.500 5.5a2 2 0 0 1 2-2z"/></svg><span class="sr">Телефон</span></span><a class="tbd" title="Взято из шапки Instagram @dveri_iz_kelo 02.12.2026 — подтвердить у Андрея, что на сайт ставим именно это; почту добавить" href="tel:+79110506583">+7 911 050-65-83</a></li>
+          <li><span class="contacts__ic" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 2.5 11.2l6 2.1M21 4l-3.2 15.5-9.300-6.200M21 4 8.500 13.300v5.200l3.100-3.100"/></svg><span class="sr">Telegram</span></span><a class="tbd" title="Взято из шапки Instagram @dveri_iz_kelo 02.12.2026 — подтвердить у Андрея, что на сайт ставим именно это; почту добавить" href="https://t.me/dveri_iz_kelo">@dveri_iz_kelo</a></li>
+          <li><span class="contacts__ic" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg><span class="sr">Instagram</span></span><a href="https://www.instagram.com/dveri_iz_kelo" target="_blank" rel="noopener">@dveri_iz_kelo</a></li>
         </ul>
       </div>
     </div>
@@ -224,7 +224,7 @@ document.documentElement.dataset.theme=(s==='dark'||s==='light')?s:((h>=19||h<7)
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202164446"></script>
+<script src="../shared.js?v=20261202164954"></script>
 <script>
 document.getElementById('hall').innerHTML = Object.keys(MODELS).map(id => {
   const m = MODELS[id];
@@ -245,6 +245,6 @@ btn.addEventListener('click', () => set(film.paused));
 function paint(){var t=r.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему';b.setAttribute('aria-label',t);b.title=t}
 b.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{sessionStorage.setItem('kk-theme',r.dataset.theme)}catch(e){};paint()});paint()})();
 </script>
-<script src="menu.js?v=20261202164446"></script>
+<script src="menu.js?v=20261202164954"></script>
 </body>
 </html>
