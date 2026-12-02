@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261203001539">
+<link rel="stylesheet" href="styles.css?v=20261203002313">
 <style>
 /* Набросок главной: текст слева листается как обычная страница, дверь из Blender справа стоит на месте.
    Пока листаешь — дверь вращается; на разделе «Что внутри» разлетается на слои; затем крупный план с выносками. */
@@ -28,7 +28,7 @@ body { background: #161311; color: #EEE7DB; }
 .hx__build > div { position: sticky; top: 22vh; display: grid; gap: 22px; }
 .hx__stage { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; display: grid; place-items: center; }
 .hx__glow { position: absolute; inset: 12% 6%; background: radial-gradient(closest-side, rgba(205, 168, 113, .15), transparent 70%); pointer-events: none; }
-.hx__pic { position: relative; width: min(100%, calc(min(86vh, 860px) * .8)); aspect-ratio: 4 / 5; }
+.hx__pic { position: relative; width: min(100%, calc(min(76vh, 800px) * .8)); aspect-ratio: 4 / 5; margin-bottom: 8vh; }
 .hx__pic canvas, .hx__pic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hx__pic img { opacity: 0; object-fit: cover; }
 .hx__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -40,11 +40,14 @@ body { background: #161311; color: #EEE7DB; }
 .hx__notes li.is-on { opacity: 1; transform: none; }
 .hx__notes strong { color: #F3EDE2; font-size: 16px; font-weight: 600; line-height: 1.2; }
 .hx__notes span { color: #B9B0A2; font-size: 13px; line-height: 1.3; }
-.hx__notes--b li { background: rgba(22, 19, 17, .8); padding: 6px 10px; max-width: 40%; translate: 0 -50%; }
-.hx__notes--b li.hx__tag { translate: none; }
-.hx__lines--b { z-index: 1; } .hx__notes--b { position: absolute; inset: 0; z-index: 2; }
-.hx__lines--b ellipse.ring { fill: none; stroke: #CDA871; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hx__notes--b li.hx__tag { border: 0; padding: 4px 9px; } .hx__notes--b li.hx__tag span { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+/* крупные планы: на картинке — номера позиций, под картинкой — расшифровка в ряд, как спецификация к чертежу */
+.hx__notes--b { position: absolute; left: 0; right: 0; top: 100%; margin-top: 16px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; }
+.hx__notes--b li { position: static; max-width: none; display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.hx__notes--b li div { display: grid; gap: 2px; }
+.hx__notes--b li i, .hx__marks b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #CDA871; color: #211E1B; font: 700 14px/1 "Manrope", sans-serif; font-style: normal; }
+.hx__marks b { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 4px rgba(22, 19, 17, .55); opacity: 0; scale: .6; transition: opacity .3s, scale .3s; }
+.hx__marks b.is-on { opacity: 1; scale: 1; }
+.hx__cap { position: absolute; right: 10px; bottom: 10px; padding: 4px 9px; background: rgba(22, 19, 17, .8); color: #B9B0A2; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
 .hx__rest { --milk: #161311; --paper: #1C1815; } .hx__rest .block--dark { background: #0F0D0B; }
 .prodv { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .prodv__video video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
@@ -90,7 +93,9 @@ body { background: #161311; color: #EEE7DB; }
   .hx__build > div { top: calc(46svh + 16px); }
   .hx__text h1 { font-size: 34px; }
   .hx__notes strong { font-size: 12px; } .hx__notes span { display: none; } .hx__notes li { max-width: 32%; }
-  .hx__notes--b li { padding: 3px 6px; max-width: 46%; }
+  .hx__notes--b { margin-top: 8px; gap: 8px; } .hx__notes--b li { grid-template-columns: 20px 1fr; gap: 6px; }
+  .hx__notes--b li i, .hx__marks b { width: 20px; height: 20px; font-size: 11px; }
+  .hx__pic { margin-bottom: 44px; }
 }
 </style>
 </head>
@@ -155,24 +160,23 @@ body { background: #161311; color: #EEE7DB; }
       </ul>
       <img id="hxclose" src="../img/seq/close.webp" alt="Крупный план: доска кело с серой заболонью по кромке, утеплитель и брусок каркаса">
       <ul class="hx__notes hx__notes--b" id="hxnb">
-        <li data-dot="20,40" style="left:4%;top:6%"><strong>Массив кело</strong><span>доска 20 мм, по кромке — серая заболонь</span></li>
-        <li data-dot="58,45" style="left:34%;top:14%"><strong>Утеплитель</strong><span>в каждой ячейке каркаса</span></li>
-        <li data-dot="86,50" style="left:64%;top:6%"><strong>Каркас</strong><span>строганая сосна, брусок под каждым зазором</span></li>
+        <li data-dot="28,46"><i>1</i><div><strong>Массив кело</strong><span>доска 20 мм, по кромке — серая заболонь</span></div></li>
+        <li data-dot="60,45"><i>2</i><div><strong>Утеплитель</strong><span>в каждой ячейке каркаса</span></div></li>
+        <li data-dot="85,58"><i>3</i><div><strong>Каркас</strong><span>строганая сосна, брусок под каждым зазором</span></div></li>
       </ul>
       <img id="hxp1" src="../img/seq/photo-end.webp" alt="Торец досок кело: годовые кольца, серая заболонь по краю">
       <ul class="hx__notes hx__notes--b" id="hxn1">
-        <li data-dot="30,15" style="left:54%;top:6%"><strong>Лицевая сторона</strong><span>строгана и отшлифована вручную</span></li>
-        <li data-dot="56,42" style="left:62%;top:66%"><strong>Торец доски</strong><span>годовые кольца: это массив, а не шпон</span></li>
-        <li class="hx__tag" style="right:3%;bottom:3%"><span>фото из мастерской</span></li>
+        <li data-dot="30,15"><i>1</i><div><strong>Лицевая сторона</strong><span>строгана и отшлифована вручную</span></div></li>
+        <li data-dot="56,42"><i>2</i><div><strong>Торец доски</strong><span>годовые кольца: это массив, а не шпон</span></div></li>
       </ul>
       <img id="hxp2" src="../img/seq/photo-edge.webp" alt="Живая кромка доски кело крупным планом: серая выветренная поверхность и светлая сердцевина">
       <ul class="hx__notes hx__notes--b" id="hxn2">
-        <li data-dot="36,41" style="left:8%;top:12%"><strong>Живая кромка</strong><span>такой её сделали десятилетия на корню</span></li>
-        <li data-dot="22,62" style="left:6%;top:88%"><strong>Заболонь</strong><span>серая полоса вдоль кромки</span></li>
-        <li data-dot="72,64" style="left:56%;top:90%"><strong>Сердцевина</strong><span>светлая, с живыми сучками</span></li>
-        <li class="hx__tag" style="right:3%;bottom:3%"><span>фото из мастерской</span></li>
+        <li data-dot="36,41"><i>1</i><div><strong>Живая кромка</strong><span>такой её сделали десятилетия на корню</span></div></li>
+        <li data-dot="22,62"><i>2</i><div><strong>Заболонь</strong><span>серая полоса вдоль кромки</span></div></li>
+        <li data-dot="72,64"><i>3</i><div><strong>Сердцевина</strong><span>светлая, с живыми сучками</span></div></li>
       </ul>
-      <svg class="hx__lines hx__lines--b" id="hxlb" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="hx__marks" id="hxmk" aria-hidden="true"></div>
+      <span class="hx__cap" id="hxcap">фото из мастерской</span>
     </div>
   </div>
 </main>
@@ -275,21 +279,19 @@ body { background: #161311; color: #EEE7DB; }
   </div>
 </footer>
 
-<script src="../shared.js?v=20261203001539"></script>
+<script src="../shared.js?v=20261203002313"></script>
 <script>
 (function () {
   const N = 96, TURN = 60, cv = document.getElementById('hxc'), cx = cv.getContext('2d');
   const hx = document.getElementById('hx'), build = document.getElementById('hx-build'), close = document.getElementById('hxclose');
   const la = [...document.querySelectorAll('#hxla g')], layers = ['hxclose', 'hxp1', 'hxp2'].map(i => document.getElementById(i));
   const notes = ['hxna', 'hxnb', 'hxn1', 'hxn2'].map(i => [...document.querySelectorAll('#' + i + ' li')]);
-  // линии выносок для крупных планов строятся из data-dot: точка на детали → левый край подписи
-  const lb = document.getElementById('hxlb'), linesB = [[], [], [], []];
+  // номера позиций на крупных планах строятся из data-dot у строк расшифровки
+  const mk = document.getElementById('hxmk'), cap = document.getElementById('hxcap'), linesB = [[], [], [], []];
   notes.forEach((list, i) => list.forEach((el, j) => {
     if (!el.dataset.dot) return;
-    const [dx, dy] = el.dataset.dot.split(',').map(Number), lx = parseFloat(el.style.left), ly = parseFloat(el.style.top);
-    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.innerHTML = `<path d="M${dx} ${dy}L${lx} ${ly}"/><ellipse cx="${dx}" cy="${dy}" rx=".75" ry=".6"/><ellipse class="ring" cx="${dx}" cy="${dy}" rx="1.7" ry="1.36"/>`;
-    lb.appendChild(g); linesB[i][j] = g;
+    const [dx, dy] = el.dataset.dot.split(',').map(Number), m = document.createElement('b');
+    m.textContent = j + 1; m.style.left = dx + '%'; m.style.top = dy + '%'; mk.appendChild(m); linesB[i][j] = m;
   }));
   const im = []; let cur = -1, want = 0;
   for (let i = 0; i < N; i++) { const g = new Image(); g.src = '../img/seq/hero/' + String(i).padStart(2, '0') + '.webp'; g.onload = () => { if (i === want) draw(want, true); }; im.push(g); }
@@ -309,6 +311,7 @@ body { background: #161311; color: #EEE7DB; }
     layers.forEach((el, i) => { el.style.opacity = fade(i + 1); });
     notes.forEach((list, i) => list.forEach((el, j) => { const on = k === i && q > S[i] + .02 + j * .025; el.classList.toggle('is-on', on); if (linesB[i][j]) linesB[i][j].classList.toggle('is-on', on); }));
     la.forEach((el, j) => el.classList.toggle('is-on', k === 0 && q > S[0] + .02 + j * .025));
+    cap.style.opacity = Math.max(fade(2), fade(3));
   }
   let t = false; addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; frame(); }); } }, { passive: true });
   addEventListener('resize', frame); frame();
