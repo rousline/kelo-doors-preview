@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261202235132">
+<link rel="stylesheet" href="styles.css?v=20261203000254">
 <style>
 /* Набросок главной: текст слева листается как обычная страница, дверь из Blender справа стоит на месте.
    Пока листаешь — дверь вращается; на разделе «Что внутри» разлетается на слои; затем крупный план с выносками. */
@@ -52,6 +52,11 @@ body { background: #161311; color: #EEE7DB; }
 .prodv__text li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
 .prodv__text li b { font-weight: 600; } .prodv__text li span { color: var(--ink-soft); }
 @media (max-width: 900px) { .prodv { grid-template-columns: 1fr; } }
+.hsteps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); }
+.hsteps li { counter-increment: s; display: grid; align-content: start; gap: 8px; padding-top: 18px; border-top: 1px solid var(--graphite); }
+.hsteps li::before { content: counter(s); font-family: "Tenor Sans", sans-serif; font-size: 40px; line-height: 1; color: var(--pine); margin-bottom: 6px; }
+.hsteps b { font-size: 19px; font-weight: 600; line-height: 1.25; } .hsteps span { color: var(--ink-soft); font-size: 15px; }
+@media (max-width: 900px) { .hsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .fq h2 { margin-bottom: clamp(20px, 3vw, 36px); } .fq__form h2 { margin-bottom: 14px; } .fq__form .lead { margin-bottom: 26px; }
 .fq .faq { max-width: none; }
@@ -184,9 +189,8 @@ body { background: #161311; color: #EEE7DB; }
       <img class="story__side" src="../img/door-bath-8.webp" alt="Дверь в помывочную с наличником из необрезной доски">
       <img class="story__side" src="../img/door-horizontal-room.webp" alt="Комната отдыха: дверь, обшивка стен и скамья из кело">
     </div>
-    <div class="story__text">
+    <div class="story__text" style="display: block; max-width: 46em">
       <p>Двери здесь стоят и снаружи, и внутри: входные, в помывочную, в комнату отдыха. Наружная доска ничем не покрыта — это её естественный цвет.</p>
-      <ul><li>Входные и межкомнатные двери</li><li>Наличники с живым краем</li><li>Откосы и доборы</li><li>Обшивка стен и потолка</li><li>Скамьи, полки, тумбы</li><li>Ограждение печи</li></ul>
     </div>
     <p class="more"><a class="btn btn--ghost" href="works.html">Все работы</a></p>
   </div>
@@ -211,11 +215,11 @@ body { background: #161311; color: #EEE7DB; }
 <section class="block" id="order">
   <div class="wrap">
     <div class="head"><h2>Как заказать</h2></div>
-    <ol class="steps" style="grid-template-columns: repeat(4, 1fr)">
-      <li>Оставьте заявку: имя и телефон</li>
-      <li>Уточним размеры и раскладку, пришлём расчёт</li>
-      <li><span class="tbd" title="Порядок оплаты Андрей не назвал: предоплата или полная, по счёту от ООО или иначе — спросить">Оплата по счёту</span></li>
-      <li>Изготовим дверь, пришлём её фото и отправим</li>
+    <ol class="hsteps">
+      <li><b>Заявка</b><span>Оставьте имя и телефон — перезвоним.</span></li>
+      <li><b>Размеры и расчёт</b><span>Уточним проём и раскладку, пришлём цену.</span></li>
+      <li><b>Оплата и изготовление</b><span><span class="tbd" title="Способы оплаты и размер предоплаты Андрей не называл — спросить">Оплата удобным способом</span>, затем делаем дверь.</span></li>
+      <li><b>Доставка и получение</b><span>Пришлём фото готовой двери, упакуем и отправим.</span></li>
     </ol>
   </div>
 </section>
@@ -263,7 +267,7 @@ body { background: #161311; color: #EEE7DB; }
   </div>
 </footer>
 
-<script src="../shared.js?v=20261202235132"></script>
+<script src="../shared.js?v=20261203000254"></script>
 <script>
 (function () {
   const N = 96, TURN = 60, cv = document.getElementById('hxc'), cx = cv.getContext('2d');
