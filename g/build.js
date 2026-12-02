@@ -4,7 +4,7 @@
 (function () {
   const sec = document.getElementById('build'), svg = document.getElementById('asm-svg');
   if (!sec || !svg) return;
-  const S = 0.25, DX = 0.42, DY = 0.26;            // масштаб мм → единицы рисунка; сдвиг на 1 мм глубины
+  const S = 0.25, DX = 0.2, DY = 0.125;            // масштаб мм → единицы рисунка; сдвиг на 1 мм глубины
   const W = 800, H = 2000, GAP = 22, N = 7, EDGE = 25;
   const PH = (H - 2 * EDGE - (N - 1) * GAP) / N;     // высота одной доски кело
   const X = (x, z) => (x * S + z * DX).toFixed(1), Y = (y, z) => (y * S - z * DY).toFixed(1);
@@ -41,7 +41,7 @@
 
   const cl = v => Math.max(0, Math.min(1, v)), ease = t => t * t * (3 - 2 * t);
   const seg = (p, a, b) => ease(cl((p - a) / (b - a)));
-  const FAR = 300;                                    // на сколько мм «отлетает» слой
+  const FAR = 620;                                    // на сколько мм «отлетает» слой
   function put(el, t, x, y, z) {                      // t — готовность 0…1, сдвиги в мм
     el.setAttribute('transform', `translate(${X(x * (1 - t), z * (1 - t))} ${Y(y * (1 - t), z * (1 - t))})`);
     el.setAttribute('opacity', t.toFixed(3));
@@ -59,7 +59,7 @@
   // Разобранный вид — когда движение отключено в настройках или страница без прокрутки
   function exploded() {
     for (const { el, kind } of parts) {
-      const z = kind === 'back' ? 240 : kind === 'front' ? -240 : kind === 'fill' ? -110 : 0;
+      const z = kind === 'back' ? 480 : kind === 'front' ? -480 : kind === 'fill' ? -220 : 0;
       el.setAttribute('transform', `translate(${X(0, z)} ${Y(0, z)})`);
       el.setAttribute('opacity', kind === 'box' ? 0 : 1);
     }
