@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Набросок: дверь стоит на месте, текст листается — KELO KARELIA</title>
+<title>Двери из кело — KELO KARELIA, мастерская в Петрозаводске</title>
+<meta name="description" content="Двери из сухостойной северной сосны кело для загородных домов и бань. Производство в Петрозаводске, цена от 47 000 ₽.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261203171042">
+<link rel="stylesheet" href="styles.css?v=20261203171757">
 <style>
 /* Набросок главной: текст слева листается как обычная страница, дверь из Blender справа стоит на месте.
    Пока листаешь — дверь вращается; на разделе «Что внутри» разлетается на слои; затем крупный план с выносками. */
@@ -84,22 +85,43 @@ body { background: #161311; color: #EEE7DB; }
 .hm__cta { text-align: center; margin: clamp(32px, 5vw, 64px) 0 0; }
 @media (max-width: 900px) { .hm__row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; } .hm__it { flex: 0 0 68%; scroll-snap-align: center; } }
 @media (max-width: 900px) {
+  /* Телефон: дверь — верхняя половина экрана и стоит на месте, текст листается в нижней половине, как лист под картой.
+     Пока дверь в сборе, она увеличена почти во всю высоту сцены (масштаб задаёт скрипт), перед разлётом возвращается к кадру. */
+  .proto { display: none; }
+  .top__tel { display: block; font-size: 14px; }
   .hx { grid-template-columns: 1fr; gap: 0; }
-  .hx__stage { order: -1; height: 46svh; z-index: 2; background: linear-gradient(#161311 88%, rgba(22, 19, 17, 0)); padding-top: 52px; }
-  .hx__pic { width: min(100%, 32svh); }
-  .hx__text section { min-height: 70svh; padding: 28px 0 40px; align-content: start; }
-  .hx__text section.hx__build { min-height: 420svh; padding-top: 28px; }
-  .hx__build > div { top: calc(46svh + 16px); }
-  .hx__text h1 { font-size: 34px; }
+  .hx__stage { order: -1; height: 50svh; z-index: 2; background: linear-gradient(#161311 92%, rgba(22, 19, 17, 0)); padding-top: 60px; place-items: start center; }
+  .hx__pic { width: min(100%, 29svh); margin-bottom: 0; }      /* под картинкой остаётся место для расшифровки позиций */
+  .hx__pic canvas { transition: transform .25s; }
+  .hx__glow { inset: 6% 0; }
+  .hx__text section { min-height: 50svh; padding: 20px 0 44px; align-content: start; gap: 16px; }
+  .hx__text section:first-child { padding-top: 8px; }
+  .hx__text section.hx__build { min-height: 400svh; padding-top: 20px; }
+  .hx__build > div { top: calc(50svh + 20px); gap: 14px; }
+  .hx__text h1 { font-size: 36px; }
+  .hx__text .lead { font-size: 17px; }
+  .hx__row { gap: 12px 16px; font-size: 14px; }
+  .hx__text li { padding: 10px 0; font-size: 15px; }
+  .hx__nums { gap: 10px; } .hx__nums b { font-size: 22px; } .hx__nums span { font-size: 12px; }
+  .hx__build ul { display: none; }                 /* то же самое показывают подписи на самой двери */
   .hx__notes strong { font-size: 12px; } .hx__notes span { display: none; } .hx__notes li { max-width: 32%; }
   .hx__notes--b { margin-top: 8px; gap: 8px; } .hx__notes--b li { grid-template-columns: 20px 1fr; gap: 6px; }
   .hx__notes--b li i, .hx__marks b { width: 20px; height: 20px; font-size: 11px; }
-  .hx__pic { margin-bottom: 44px; }
+  /* модели — все четыре сразу, сеткой 2 × 2, без прокрутки вбок */
+  .hm__row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; overflow: visible; } .hm__it { flex: none; }
+  .hm__it b { font-size: 17px; } .hm__it span { font-size: 14px; }
+  /* шаги заказа — столбиком: номер слева, текст справа */
+  .hsteps { grid-template-columns: 1fr; gap: 0; }
+  .hsteps li { grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 4px; padding: 16px 0; border-top-color: var(--line); }
+  .hsteps li::before { grid-row: 1 / span 2; font-size: 34px; margin: 0; }
+  .prodv__text li { grid-template-columns: 96px 1fr; }
+  /* кнопка внизу экрана появляется после первого экрана и прячется, когда заявка уже на виду */
+  .dock { transition: transform .25s; } body:not(.dock-on) .dock { transform: translateY(110%); }
 }
 </style>
 </head>
 <body>
-<div class="proto"><span>Набросок главной целиком: листайте колесом — дверь вращается и разбирается, дальше модели, баня у озера, заказ и заявка.</span><span><a href="index.html">К текущей главной</a></span></div>
+<div class="proto"><span>Прототип главной: листайте колесом — дверь вращается и разбирается, дальше модели, баня у озера, заказ и заявка.</span><span><a href="index_old.html">Прежняя главная</a></span></div>
 <div style="position: relative">
 <header class="top" style="position: absolute; left: 0; right: 0; top: 0; z-index: 5; background: transparent; border: 0; backdrop-filter: none">
   <div class="wrap top__in">
@@ -115,7 +137,7 @@ body { background: #161311; color: #EEE7DB; }
       <p class="lead">Сухостойная северная сосна, собранная вручную в Петрозаводске. Двух одинаковых дверей не бывает.</p>
       <div class="hx__row"><a class="btn" href="#models">Выбрать дверь</a><span>от 47 000 ₽ за полотно, коробка в подарок</span></div>
     </section>
-    <section>
+    <section id="kelo">
       <h2>Почему кело</h2>
       <p>Кело — сосна, которая высохла на корню и десятилетиями стояла на севере Карелии. Её поверхность сформировали время и погода, а не станок.</p>
       <ul>
@@ -279,7 +301,7 @@ body { background: #161311; color: #EEE7DB; }
   </div>
 </footer>
 
-<script src="../shared.js?v=20261203171042"></script>
+<script src="../shared.js?v=20261203171757"></script>
 <script>
 (function () {
   const N = 96, TURN = 60, cv = document.getElementById('hxc'), cx = cv.getContext('2d');
@@ -296,7 +318,7 @@ body { background: #161311; color: #EEE7DB; }
   const im = []; let cur = -1, want = 0;
   for (let i = 0; i < N; i++) { const g = new Image(); g.src = '../img/seq/hero/' + String(i).padStart(2, '0') + '.webp'; g.onload = () => { if (i === want) draw(want, true); }; im.push(g); }
   function draw(i, force) { if ((i === cur && !force) || !im[i].complete || !im[i].naturalWidth) return; cur = i; cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(im[i], 0, 0, cv.width, cv.height); }
-  const cl = v => Math.max(0, Math.min(1, v));
+  const cl = v => Math.max(0, Math.min(1, v)), phone = matchMedia('(max-width: 900px)');
   function frame() {
     const top = hx.getBoundingClientRect().top, b = build.getBoundingClientRect();
     const pre = cl(-top / Math.max(1, (b.top - top)));                     // от начала страницы до раздела «Что внутри»
@@ -304,6 +326,7 @@ body { background: #161311; color: #EEE7DB; }
     // пока листаем текст — дверь делает оборот; в разделе — разлетается (кадры 60…95)
     want = q <= 0 ? Math.round(pre * (TURN - 1)) % TURN : TURN + Math.round(cl(q / .28) * (N - 1 - TURN));
     draw(want);
+    if (phone.matches) cv.style.transform = 'scale(' + (1.4 - .4 * cl(q / .1)).toFixed(3) + ')'; else cv.style.transform = '';
     // после разлёта: выноски на двери → крупный план из Blender → два настоящих фото; между ними плавная смена
     const S = [.30, .46, .64, .82, 1.01], k = S.findIndex((s, i) => q >= s && q < S[i + 1]);
     const fade = i => i === 0 ? 1 - cl((q - S[1] + .05) / .05) : cl((q - S[i] + .05) / .05) * (i < 3 ? 1 - cl((q - S[i + 1] + .05) / .05) : 1);
@@ -315,6 +338,13 @@ body { background: #161311; color: #EEE7DB; }
   }
   let t = false; addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; frame(); }); } }, { passive: true });
   addEventListener('resize', frame); frame();
+})();
+// Телефон: кнопка «Оставить заявку» внизу экрана — после первого экрана и пока заявка не на виду
+(function () {
+  const first = document.querySelector('.hx__text section'), ask = document.getElementById('ask'); let a = true, b = false;
+  const set = () => document.body.classList.toggle('dock-on', !a && !b);
+  new IntersectionObserver(e => { a = e[0].isIntersecting; set(); }).observe(first);
+  new IntersectionObserver(e => { b = e[0].isIntersecting; set(); }).observe(ask);
 })();
 // Ряд моделей: ролики играют, только пока видны
 (function () {
