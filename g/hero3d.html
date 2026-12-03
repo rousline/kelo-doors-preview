@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261203002313">
+<link rel="stylesheet" href="styles.css?v=20261203162030">
 <style>
 /* Набросок главной: текст слева листается как обычная страница, дверь из Blender справа стоит на месте.
    Пока листаешь — дверь вращается; на разделе «Что внутри» разлетается на слои; затем крупный план с выносками. */
@@ -60,10 +60,9 @@ body { background: #161311; color: #EEE7DB; }
 .hsteps li::before { content: counter(s); font-family: "Tenor Sans", sans-serif; font-size: 40px; line-height: 1; color: var(--pine); margin-bottom: 6px; }
 .hsteps b { font-size: 19px; font-weight: 600; line-height: 1.25; } .hsteps span { color: var(--ink-soft); font-size: 15px; }
 @media (max-width: 900px) { .hsteps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.hx__thick { display: grid; gap: 12px; max-width: 30em; }
-.hx__thick div { display: grid; grid-template-columns: 110px 1fr 64px; align-items: center; gap: 12px; font-size: 14px; color: #B9B0A2; }
-.hx__thick i { display: block; height: 10px; background: #5A5148; justify-self: start; } .hx__thick .is-ours i { height: 20px; background: #CDA871; }
-.hx__thick b { font-weight: 600; color: #EEE7DB; } .hx__thick .is-ours span { color: #EEE7DB; }
+.hx__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 30em; }
+.hx__nums div { display: grid; gap: 4px; } .hx__nums b { font-family: "Tenor Sans", sans-serif; font-weight: 400; font-size: clamp(24px, 2.4vw, 34px); color: #CDA871; white-space: nowrap; }
+.hx__nums span { font-size: 13px; color: #B9B0A2; line-height: 1.3; }
 .fq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .fq h2 { margin-bottom: clamp(20px, 3vw, 36px); } .fq__form h2 { margin-bottom: 14px; } .fq__form .lead { margin-bottom: 26px; }
 .fq .faq { max-width: none; }
@@ -128,14 +127,15 @@ body { background: #161311; color: #EEE7DB; }
     <section class="hx__build" id="hx-build">
       <div>
         <h2>Что внутри</h2>
-        <p>Четыре слоя, полотно в сборе — 80 мм. Это массив, а не шпон и не плита: доска кело 20 мм с каждой стороны на каркасе из бруска.</p>
-        <div class="hx__thick" role="img" aria-label="Сравнение толщины: обычная межкомнатная дверь около 40 миллиметров, наша — 80 миллиметров">
-          <div><span>обычная дверь</span><i style="width: 50%"></i><b>≈ 40 мм</b></div>
-          <div class="is-ours"><span>дверь из кело</span><i style="width: 100%"></i><b>80 мм</b></div>
+        <p>Это массив, а не шпон и не плита: доска кело с каждой стороны на каркасе из бруска, внутри утеплитель.</p>
+        <div class="hx__nums">
+          <div><b>80 мм</b><span>полотно в сборе</span></div>
+          <div><b>20 мм</b><span>кело с каждой стороны</span></div>
+          <div><b>90 × 40</b><span>брусок каркаса</span></div>
         </div>
         <ul>
-          <li>Массив кело 20 мм с двух сторон</li>
-          <li>Каркас из строганой сосны 90 × 40, шип-паз</li>
+          <li>Доска кело шлифуется вручную, кромка остаётся живой</li>
+          <li>Каркас из строганой сосны собран на шип-паз</li>
           <li>Пеноплекс или минеральная вата — на выбор</li>
         </ul>
       </div>
@@ -230,7 +230,7 @@ body { background: #161311; color: #EEE7DB; }
     <ol class="hsteps">
       <li><b>Заявка</b><span>Оставьте имя и телефон — перезвоним.</span></li>
       <li><b>Размеры и расчёт</b><span>Уточним проём и раскладку, пришлём цену.</span></li>
-      <li><b>Оплата и изготовление</b><span><span class="tbd" title="Способы оплаты и размер предоплаты Андрей не называл — спросить">Оплата удобным способом</span>, затем делаем дверь.</span></li>
+      <li><b>Оплата и изготовление</b><span><span class="tbd" title="Способы оплаты и размер предоплаты Андрей не называл — спросить">Оплата удобным способом</span>, затем изготавливаем дверь.</span></li>
       <li><b>Доставка и получение</b><span>Пришлём фото готовой двери, упакуем и отправим.</span></li>
     </ol>
   </div>
@@ -274,12 +274,12 @@ body { background: #161311; color: #EEE7DB; }
 <footer class="foot">
   <div class="wrap foot__in">
     <div><svg class="foot__stamp" viewBox="0 0 100 100" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M50 3L97 50L50 97L3 50Z"/><g transform="translate(27.5 25) scale(.5)"><defs><clipPath id="ks"><rect x="24.25" y="8" width="39.75" height="84"/></clipPath></defs><g clip-path="url(#ks)" fill="none" stroke="currentColor" stroke-width="7.5"><path d="M28 8V92"/><path d="M88 -11.08L28 50L88 111.08"/><path d="M104 -11.08L44 50L104 111.08"/></g></g></svg><b>KELO KARELIA</b><br>Двери из сухостойной сосны кело.<br>Петрозаводск, Карелия.<br><span class="tbd" title="Нужны данные ИП или ООО">Наименование, ОГРН и адрес — после получения реквизитов.</span></div>
-    <div><a href="doors.html">Двери</a><a href="index.html#kelo">Материал кело</a><a href="index.html#works">Наши работы</a><a href="index.html#production">Производство</a><a href="products.html">Другие изделия</a><a href="index.html#partners">Партнёрам</a></div>
+    <div><a href="doors.html">Двери</a><a href="index.html#kelo">Материал кело</a><a href="index.html#works">Наши работы</a><a href="index.html#production">Производство</a><a href="products.html">Другие изделия</a><a href="index.html#ask">Партнёрам</a></div>
     <div><a href="delivery.html">Доставка и заказ</a><a href="index.html#contacts">Контакты</a><a href="journal.html">Блог</a><a href="https://www.instagram.com/dveri_iz_kelo" target="_blank" rel="noopener">Instagram</a><a href="privacy.html">Политика обработки персональных данных</a></div>
   </div>
 </footer>
 
-<script src="../shared.js?v=20261203002313"></script>
+<script src="../shared.js?v=20261203162030"></script>
 <script>
 (function () {
   const N = 96, TURN = 60, cv = document.getElementById('hxc'), cx = cv.getContext('2d');
