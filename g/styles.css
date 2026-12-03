@@ -1,6 +1,6 @@
 /* Гибрид: каркас и светлая гамма варианта А (по брифу) + фильм, ряд дверей и история объекта из В.
    Две темы на одной вёрстке: светлая (по умолчанию) и тёмная — html[data-theme="dark"]. */
-@import url("../a/styles.css?v=20261203162030");
+@import url("../a/styles.css?v=20261203171042");
 h1, h2 { font-family: "Tenor Sans", "Manrope", sans-serif; font-weight: 400; letter-spacing: -0.01em; }
 h1 { font-size: clamp(40px, 6vw, 84px); line-height: 1.04; }
 .buy h1 { font-size: clamp(34px, 3.6vw, 52px); }
