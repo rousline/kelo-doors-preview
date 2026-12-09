@@ -471,7 +471,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   background: linear-gradient(rgba(22, 19, 17, .8), rgba(22, 19, 17, .9)), url("../img/bg-kelo.webp") center / cover #161311; }
 .top { background: rgba(22, 19, 17, .88); }
 .top--over { position: absolute; left: 0; right: 0; top: 0; z-index: 5; background: transparent; border: 0; backdrop-filter: none; }
-.top--over, .top--over .brand, .top--over .nav a, .top--over .top__tel { color: #EEE7DB; }
+.top--over, .top--over .nav a, .top--over .top__tel { color: #EEE7DB; }
 .top--over .nav a:hover, .top--over .nav a[aria-current] { border-bottom-color: #EEE7DB; }
 .top .nav { gap: clamp(14px, 1.6vw, 24px); }
 .top__tel { display: block; margin-left: auto; }
@@ -555,3 +555,11 @@ html { overflow-x: clip; }
 /* главная: полоса под шапкой показывает, сколько страницы пролистано */
 .top__prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: rgba(238, 231, 219, .08); }
 .top__prog i { display: block; height: 100%; background: #CDA871; transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+
+/* 09.12: логотип золотистым, как подписи размеров; шаги заказа — иконки вместо цифр */
+.brand, .top--over .brand, .foot__stamp { color: #CDA871; }
+.sico { display: block; width: 48px; height: 48px; fill: none; stroke: #CDA871; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+ol.hsteps li::before, ol.steps li::before { content: none; display: none; }
+.hsteps .sico { margin-bottom: 6px; }
+.steps .sico { margin-bottom: 14px; }
+@media (max-width: 900px) { .hsteps .sico { grid-row: 1 / span 2; width: 34px; height: 34px; margin: 2px 0 0; } }
