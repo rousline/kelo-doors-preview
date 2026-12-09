@@ -1,8 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Снимок страницы на заданной прокрутке</title>
-<!-- Проверка телефона: ?u=g/index.html&y=1200&w=390&h=844 — страница в рамке размером с телефон, прокрученная на y пикселей -->
-<style>body{margin:0;background:#444}iframe{border:0;display:block}</style>
-<script>
-const q=new URLSearchParams(location.search),f=document.createElement('iframe');
-f.width=q.get('w')||390;f.height=q.get('h')||844;f.src=(q.get('u')||'index.html');
-f.onload=()=>setTimeout(()=>f.contentWindow.scrollTo({top:+q.get('y')||0,behavior:'instant'}),400);addEventListener("DOMContentLoaded",()=>document.body.append(f));
-</script>
