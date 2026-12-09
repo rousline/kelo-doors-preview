@@ -548,3 +548,5 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .top .nav { display: none; } .nav + .top__tel { margin-left: auto; }
   .burger, .top--over .burger { display: grid; margin-left: 0; }
 }
+.cat--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; }
+@media (max-width: 900px) { .cat--3 { grid-template-columns: 1fr 1fr; } }
