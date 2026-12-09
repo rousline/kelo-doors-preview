@@ -10,11 +10,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261203171757">
+<link rel="stylesheet" href="styles.css?v=20261209142921">
 <style>
 /* Набросок главной: текст слева листается как обычная страница, дверь из Blender справа стоит на месте.
    Пока листаешь — дверь вращается; на разделе «Что внутри» разлетается на слои; затем крупный план с выносками. */
 body { background: #161311; color: #EEE7DB; }
+/* фон: стена из досок кело в полутьме, как баня вечером; края темнее, к низу уходит в тень */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 75% 80% at 70% 45%, rgba(22, 19, 17, 0) 0%, rgba(22, 19, 17, .55) 70%, rgba(14, 12, 10, .92) 100%),
+              url("../img/bg-kelo.webp") center / cover #161311; }
 .hx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); gap: clamp(16px, 4vw, 64px); }
 .hx__text section { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; gap: 22px; padding: 80px 0; }
 .hx__text h1 { color: #F3EDE2; font-size: clamp(40px, 5.2vw, 76px); }
@@ -28,7 +32,7 @@ body { background: #161311; color: #EEE7DB; }
 .hx__text section.hx__build { min-height: 520vh; align-content: start; padding-top: 22vh; }
 .hx__build > div { position: sticky; top: 22vh; display: grid; gap: 22px; }
 .hx__stage { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; display: grid; place-items: center; }
-.hx__glow { position: absolute; inset: 12% 6%; background: radial-gradient(closest-side, rgba(205, 168, 113, .15), transparent 70%); pointer-events: none; }
+.hx__glow { position: absolute; inset: 8% 2%; background: radial-gradient(closest-side, rgba(205, 168, 113, .22), rgba(22, 19, 17, .35) 60%, transparent 100%); pointer-events: none; }
 .hx__pic { position: relative; width: min(100%, calc(min(76vh, 800px) * .8)); aspect-ratio: 4 / 5; margin-bottom: 8vh; }
 .hx__pic canvas, .hx__pic img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hx__pic img { opacity: 0; object-fit: cover; }
@@ -49,7 +53,7 @@ body { background: #161311; color: #EEE7DB; }
 .hx__marks b { position: absolute; translate: -50% -50%; box-shadow: 0 0 0 4px rgba(22, 19, 17, .55); opacity: 0; scale: .6; transition: opacity .3s, scale .3s; }
 .hx__marks b.is-on { opacity: 1; scale: 1; }
 .hx__cap { position: absolute; right: 10px; bottom: 10px; padding: 4px 9px; background: rgba(22, 19, 17, .8); color: #B9B0A2; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
-.hx__rest { --milk: #161311; --paper: #1C1815; } .hx__rest .block--dark { background: #0F0D0B; }
+.hx__rest { --milk: #161311; --paper: #1C1815; } .hx__rest .block { background: rgba(22, 19, 17, .82); } .hx__rest .block--paper { background: rgba(28, 24, 21, .86); } .hx__rest .block--dark { background: rgba(15, 13, 11, .9); }
 .prodv { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
 .prodv__video video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
 .prodv__text { display: grid; gap: 18px; } .prodv__text ol { list-style: none; margin: 8px 0 0; padding: 0; }
@@ -73,7 +77,7 @@ body { background: #161311; color: #EEE7DB; }
 .fq__contacts .contacts__list li { display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; }
 .fq__contacts .contacts__list a { font-size: 16px; }
 @media (max-width: 900px) { .fq { grid-template-columns: 1fr; } }
-.hm { background: #161311; padding: clamp(64px, 9vw, 128px) 0; }
+.hm { background: rgba(22, 19, 17, .55); padding: clamp(64px, 9vw, 128px) 0; }
 .hm__head { max-width: 1320px; margin: 0 auto clamp(24px, 4vw, 48px); padding: 0 var(--pad); display: grid; gap: 14px; }
 .hm__head h2 { color: #F3EDE2; } .hm__head p { color: #B9B0A2; }
 .hm__row { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 24px); }
@@ -85,21 +89,21 @@ body { background: #161311; color: #EEE7DB; }
 .hm__cta { text-align: center; margin: clamp(32px, 5vw, 64px) 0 0; }
 @media (max-width: 900px) { .hm__row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; } .hm__it { flex: 0 0 68%; scroll-snap-align: center; } }
 @media (max-width: 900px) {
-  /* Телефон: дверь — верхняя половина экрана и стоит на месте, текст листается в нижней половине, как лист под картой.
+  /* Телефон: дверь — верхние две трети экрана и стоит на месте, текст листается в нижней трети, как лист под картой.
      Пока дверь в сборе, она увеличена почти во всю высоту сцены (масштаб задаёт скрипт), перед разлётом возвращается к кадру. */
   .proto { display: none; }
   .top__tel { display: block; font-size: 14px; }
   .hx { grid-template-columns: 1fr; gap: 0; }
-  .hx__stage { order: -1; height: 50svh; z-index: 2; background: linear-gradient(#161311 92%, rgba(22, 19, 17, 0)); padding-top: 60px; place-items: start center; }
-  .hx__pic { width: min(100%, 29svh); margin-bottom: 0; }      /* под картинкой остаётся место для расшифровки позиций */
+  .hx__stage { order: -1; height: 66svh; z-index: 2; background: linear-gradient(rgba(22, 19, 17, .25), rgba(22, 19, 17, .25)), url("../img/bg-kelo.webp") center / cover #161311; box-shadow: 0 14px 22px -8px #161311; margin: 0 calc(-1 * var(--pad)); padding-top: 56px; place-items: start center; }
+  .hx__pic { width: min(calc(100% - 2 * var(--pad)), calc((66svh - 130px) * .8)); margin-bottom: 0; }      /* под картинкой остаётся место для расшифровки позиций */
   .hx__pic canvas { transition: transform .25s; }
   .hx__glow { inset: 6% 0; }
-  .hx__text section { min-height: 50svh; padding: 20px 0 44px; align-content: start; gap: 16px; }
+  .hx__text section { min-height: 34svh; padding: 16px 0 36px; align-content: start; gap: 12px; }
   .hx__text section:first-child { padding-top: 8px; }
-  .hx__text section.hx__build { min-height: 400svh; padding-top: 20px; }
-  .hx__build > div { top: calc(50svh + 20px); gap: 14px; }
-  .hx__text h1 { font-size: 36px; }
-  .hx__text .lead { font-size: 17px; }
+  .hx__text section.hx__build { min-height: 400svh; padding-top: 16px; }
+  .hx__build > div { top: calc(66svh + 12px); gap: 10px; }
+  .hx__text h1 { font-size: 32px; } .hx__text h2 { font-size: 26px; }
+  .hx__text .lead, .hx__text p { font-size: 15px; line-height: 1.45; }
   .hx__row { gap: 12px 16px; font-size: 14px; }
   .hx__text li { padding: 10px 0; font-size: 15px; }
   .hx__nums { gap: 10px; } .hx__nums b { font-size: 22px; } .hx__nums span { font-size: 12px; }
@@ -301,7 +305,7 @@ body { background: #161311; color: #EEE7DB; }
   </div>
 </footer>
 
-<script src="../shared.js?v=20261203171757"></script>
+<script src="../shared.js?v=20261209142921"></script>
 <script>
 (function () {
   const N = 96, TURN = 60, cv = document.getElementById('hxc'), cx = cv.getContext('2d');
@@ -326,7 +330,7 @@ body { background: #161311; color: #EEE7DB; }
     // пока листаем текст — дверь делает оборот; в разделе — разлетается (кадры 60…95)
     want = q <= 0 ? Math.round(pre * (TURN - 1)) % TURN : TURN + Math.round(cl(q / .28) * (N - 1 - TURN));
     draw(want);
-    if (phone.matches) cv.style.transform = 'scale(' + (1.4 - .4 * cl(q / .1)).toFixed(3) + ')'; else cv.style.transform = '';
+    if (phone.matches) cv.style.transform = 'scale(' + (1.15 - .15 * cl(q / .1)).toFixed(3) + ')'; else cv.style.transform = '';
     // после разлёта: выноски на двери → крупный план из Blender → два настоящих фото; между ними плавная смена
     const S = [.30, .46, .64, .82, 1.01], k = S.findIndex((s, i) => q >= s && q < S[i + 1]);
     const fade = i => i === 0 ? 1 - cl((q - S[1] + .05) / .05) : cl((q - S[i] + .05) / .05) * (i < 3 ? 1 - cl((q - S[i + 1] + .05) / .05) : 1);
