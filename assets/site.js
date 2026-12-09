@@ -20,5 +20,8 @@
 // Шапка главной: прозрачная над первым экраном, с подложкой после начала прокрутки
 (function () {
   const t = document.querySelector('.top--over'); if (!t) return;
-  const f = () => t.classList.toggle('is-solid', scrollY > 30); addEventListener('scroll', f, { passive: true }); f();
+  const bar = t.querySelector('.top__prog i');
+  const f = () => { t.classList.toggle('is-solid', scrollY > 30);
+    if (bar) bar.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4) + ')'; };
+  addEventListener('resize', f); addEventListener('scroll', f, { passive: true }); f();
 })();

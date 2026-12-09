@@ -552,3 +552,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (max-width: 900px) { .cat--3 { grid-template-columns: 1fr 1fr; } }
 html { overflow-x: clip; }
 .menu { right: var(--pad); max-width: calc(100vw - 2 * var(--pad)); }
+/* главная: полоса под шапкой показывает, сколько страницы пролистано */
+.top__prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: rgba(238, 231, 219, .08); }
+.top__prog i { display: block; height: 100%; background: #CDA871; transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
