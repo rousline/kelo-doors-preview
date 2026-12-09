@@ -18,12 +18,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#161311">
-<link rel="icon" href="C:/Program Files/Git/kelo-doors-preview/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="C:/Program Files/Git/kelo-doors-preview/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="C:/Program Files/Git/kelo-doors-preview/img/favicon-180.png">
-<link rel="preload" href="C:/Program Files/Git/kelo-doors-preview/assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="C:/Program Files/Git/kelo-doors-preview/assets/fonts/tenorsans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="C:/Program Files/Git/kelo-doors-preview/assets/site.css?v=202612091455">
+<link rel="icon" href="/kelo-doors-preview/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/kelo-doors-preview/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/kelo-doors-preview/img/favicon-180.png">
+<link rel="preload" href="/kelo-doors-preview/assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/kelo-doors-preview/assets/fonts/tenorsans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kelo-doors-preview/assets/site.css?v=202612091459">
 <!-- Яндекс Вебмастер: сюда встанет строка подтверждения прав на сайт (meta name="yandex-verification") -->
 <!-- Яндекс Метрика: сюда встанет код счётчика; номер записать в window.YM_ID — цели lead, phone, telegram, instagram уже вызываются из assets/site.js -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://rousline.github.io/kelo-doors-preview/#org", "name": "KELO KARELIA", "url": "https://rousline.github.io/kelo-doors-preview/", "logo": "https://rousline.github.io/kelo-doors-preview/img/favicon-180.png", "description": "Производство дверей из массива кело — сухостойной северной сосны. Петрозаводск, Карелия.", "telephone": "+7-911-050-65-83", "sameAs": ["https://www.instagram.com/dveri_iz_kelo", "https://t.me/dveri_iz_kelo"], "address": {"@type": "PostalAddress", "addressLocality": "Петрозаводск", "addressRegion": "Республика Карелия", "addressCountry": "RU"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "KELO KARELIA", "url": "https://rousline.github.io/kelo-doors-preview/", "inLanguage": "ru"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли заказать нестандартный размер?", "acceptedAnswer": {"@type": "Answer", "text": "Да, индивидуальные размеры возможны. Для расчёта потребуются габариты и назначение двери."}}, {"@type": "Question", "name": "Что входит в базовую стоимость?", "acceptedAnswer": {"@type": "Answer", "text": "Дверное полотно; коробка при покупке полотна — в подарок. Фурнитура, наличники и доборы, доставка и монтаж считаются отдельно."}}, {"@type": "Question", "name": "Сколько занимает изготовление?", "acceptedAnswer": {"@type": "Answer", "text": "Ориентировочно 2–4 недели после согласования заказа. Точный срок подтверждаем перед оплатой."}}, {"@type": "Question", "name": "Можно ли заказать отделку в одном стиле с дверью?", "acceptedAnswer": {"@type": "Answer", "text": "Да, доступны дополнительные изделия из кело: наличники, доборы, подоконники и элементы обшивки."}}, {"@type": "Question", "name": "Можно ли работать по проекту архитектора?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Пришлите размеры, чертежи и описание проекта для предварительного расчёта."}}]}</script>
@@ -34,7 +34,7 @@ body { background: #161311; color: #EEE7DB; }
 /* фон: стена из досок кело в полутьме, как баня вечером; края темнее, к низу уходит в тень */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse 75% 80% at 70% 45%, rgba(22, 19, 17, 0) 0%, rgba(22, 19, 17, .55) 70%, rgba(14, 12, 10, .92) 100%),
-              url("C:/Program Files/Git/kelo-doors-preview/img/bg-kelo.webp") center / cover #161311; }
+              url("/kelo-doors-preview/img/bg-kelo.webp") center / cover #161311; }
 .hx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); gap: clamp(16px, 4vw, 64px); }
 .hx__text section { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; gap: 22px; padding: 80px 0; }
 .hx__text h1 { color: #F3EDE2; font-size: clamp(40px, 5.2vw, 76px); }
@@ -110,7 +110,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .proto { display: none; }
   .top__tel { display: block; font-size: 14px; }
   .hx { grid-template-columns: 1fr; gap: 0; }
-  .hx__stage { order: -1; height: 66svh; z-index: 2; background: linear-gradient(rgba(22, 19, 17, .25), rgba(22, 19, 17, .25)), url("C:/Program Files/Git/kelo-doors-preview/img/bg-kelo.webp") center / cover #161311; box-shadow: 0 14px 22px -8px #161311; margin: 0 calc(-1 * var(--pad)); padding-top: 56px; place-items: start center; }
+  .hx__stage { order: -1; height: 66svh; z-index: 2; background: linear-gradient(rgba(22, 19, 17, .25), rgba(22, 19, 17, .25)), url("/kelo-doors-preview/img/bg-kelo.webp") center / cover #161311; box-shadow: 0 14px 22px -8px #161311; margin: 0 calc(-1 * var(--pad)); padding-top: 56px; place-items: start center; }
   .hx__pic { width: min(calc(100% - 2 * var(--pad)), calc((66svh - 130px) * .8)); margin-bottom: 0; }      /* под картинкой остаётся место для расшифровки позиций */
   .hx__pic canvas { transition: transform .25s; }
   .hx__glow { inset: 6% 0; }
@@ -145,12 +145,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 <div style="position: relative">
 <header class="top top--over">
   <div class="wrap top__in">
-    <a class="brand" href="C:/Program Files/Git/kelo-doors-preview/" aria-label="KELO KARELIA — на главную"><svg class="brand__mark" viewBox="25 8 40 84" aria-hidden="true"><defs><clipPath id="km"><rect x="25.5" y="8" width="38.5" height="84"/></clipPath></defs><g clip-path="url(#km)" fill="none" stroke="currentColor" stroke-width="5"><path d="M28 8V92"/><path d="M88 -13.91L28 50L88 113.91"/><path d="M104 -13.91L44 50L104 113.91"/></g></svg><span>KELO KARELIA</span></a>
-    <nav class="nav" aria-label="Основное меню"><a href="C:/Program Files/Git/kelo-doors-preview/doors/">Двери</a><a href="C:/Program Files/Git/kelo-doors-preview/about-kelo/">О кело</a><a href="C:/Program Files/Git/kelo-doors-preview/projects/">Наши работы</a><a href="C:/Program Files/Git/kelo-doors-preview/production/">Производство</a><a href="C:/Program Files/Git/kelo-doors-preview/delivery/">Доставка</a><a href="C:/Program Files/Git/kelo-doors-preview/journal/">Блог</a><a href="C:/Program Files/Git/kelo-doors-preview/contacts/">Контакты</a></nav>
+    <a class="brand" href="/kelo-doors-preview/" aria-label="KELO KARELIA — на главную"><svg class="brand__mark" viewBox="25 8 40 84" aria-hidden="true"><defs><clipPath id="km"><rect x="25.5" y="8" width="38.5" height="84"/></clipPath></defs><g clip-path="url(#km)" fill="none" stroke="currentColor" stroke-width="5"><path d="M28 8V92"/><path d="M88 -13.91L28 50L88 113.91"/><path d="M104 -13.91L44 50L104 113.91"/></g></svg><span>KELO KARELIA</span></a>
+    <nav class="nav" aria-label="Основное меню"><a href="/kelo-doors-preview/doors/">Двери</a><a href="/kelo-doors-preview/about-kelo/">О кело</a><a href="/kelo-doors-preview/projects/">Наши работы</a><a href="/kelo-doors-preview/production/">Производство</a><a href="/kelo-doors-preview/delivery/">Доставка</a><a href="/kelo-doors-preview/journal/">Блог</a><a href="/kelo-doors-preview/contacts/">Контакты</a></nav>
     <a class="top__tel" href="tel:+79110506583">+7 911 050-65-83</a>
     <a class="btn" href="#ask">Оставить заявку</a>
     <button type="button" class="tgl burger" id="menu-btn" aria-label="Все разделы" title="Все разделы" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <nav class="menu" id="menu" aria-label="Все разделы" hidden><a href="C:/Program Files/Git/kelo-doors-preview/doors/">Двери</a><a href="C:/Program Files/Git/kelo-doors-preview/about-kelo/">О кело</a><a href="C:/Program Files/Git/kelo-doors-preview/projects/">Наши работы</a><a href="C:/Program Files/Git/kelo-doors-preview/production/">Производство</a><a href="C:/Program Files/Git/kelo-doors-preview/products/">Другие изделия</a><a href="C:/Program Files/Git/kelo-doors-preview/partners/">Партнёрам</a><a href="C:/Program Files/Git/kelo-doors-preview/delivery/">Доставка</a><a href="C:/Program Files/Git/kelo-doors-preview/journal/">Блог</a><a href="C:/Program Files/Git/kelo-doors-preview/contacts/">Контакты</a><a href="tel:+79110506583">+7 911 050-65-83</a></nav>
+    <nav class="menu" id="menu" aria-label="Все разделы" hidden><a href="/kelo-doors-preview/doors/">Двери</a><a href="/kelo-doors-preview/about-kelo/">О кело</a><a href="/kelo-doors-preview/projects/">Наши работы</a><a href="/kelo-doors-preview/production/">Производство</a><a href="/kelo-doors-preview/products/">Другие изделия</a><a href="/kelo-doors-preview/partners/">Партнёрам</a><a href="/kelo-doors-preview/delivery/">Доставка</a><a href="/kelo-doors-preview/journal/">Блог</a><a href="/kelo-doors-preview/contacts/">Контакты</a><a href="tel:+79110506583">+7 911 050-65-83</a></nav>
   </div>
 </header>
 
@@ -169,7 +169,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
         <li>Рисунок волокон и живой край не повторяются.</li>
         <li>Сырьё заготавливают в районе Костомукши.</li>
       </ul>
-      <p><a class="textlink" href="C:/Program Files/Git/kelo-doors-preview/about-kelo/">Подробнее о кело</a></p>
+      <p><a class="textlink" href="/kelo-doors-preview/about-kelo/">Подробнее о кело</a></p>
     </section>
     <section class="hx__build" id="hx-build">
       <div>
@@ -205,18 +205,18 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
         <li style="left:22%;top:91%"><strong>Утеплитель</strong><span>пеноплекс или минеральная вата</span></li>
         <li style="left:65%;top:91%"><strong>Массив кело</strong><span>20 мм, вторая сторона</span></li>
       </ul>
-      <img id="hxclose" src="C:/Program Files/Git/kelo-doors-preview/img/seq/close.webp" alt="Крупный план: доска кело с серой заболонью по кромке, утеплитель и брусок каркаса">
+      <img id="hxclose" src="/kelo-doors-preview/img/seq/close.webp" alt="Крупный план: доска кело с серой заболонью по кромке, утеплитель и брусок каркаса">
       <ul class="hx__notes hx__notes--b" id="hxnb">
         <li data-dot="28,46"><i>1</i><div><strong>Массив кело</strong><span>доска 20 мм, по кромке — серая заболонь</span></div></li>
         <li data-dot="60,45"><i>2</i><div><strong>Утеплитель</strong><span>в каждой ячейке каркаса</span></div></li>
         <li data-dot="85,58"><i>3</i><div><strong>Каркас</strong><span>строганая сосна, брусок под каждым зазором</span></div></li>
       </ul>
-      <img id="hxp1" src="C:/Program Files/Git/kelo-doors-preview/img/seq/photo-end.webp" alt="Торец досок кело: годовые кольца, серая заболонь по краю">
+      <img id="hxp1" src="/kelo-doors-preview/img/seq/photo-end.webp" alt="Торец досок кело: годовые кольца, серая заболонь по краю">
       <ul class="hx__notes hx__notes--b" id="hxn1">
         <li data-dot="30,15"><i>1</i><div><strong>Лицевая сторона</strong><span>строгана и отшлифована вручную</span></div></li>
         <li data-dot="56,42"><i>2</i><div><strong>Торец доски</strong><span>годовые кольца: это массив, а не шпон</span></div></li>
       </ul>
-      <img id="hxp2" src="C:/Program Files/Git/kelo-doors-preview/img/seq/photo-edge.webp" alt="Живая кромка доски кело крупным планом: серая выветренная поверхность и светлая сердцевина">
+      <img id="hxp2" src="/kelo-doors-preview/img/seq/photo-edge.webp" alt="Живая кромка доски кело крупным планом: серая выветренная поверхность и светлая сердцевина">
       <ul class="hx__notes hx__notes--b" id="hxn2">
         <li data-dot="36,41"><i>1</i><div><strong>Живая кромка</strong><span>такой её сделали десятилетия на корню</span></div></li>
         <li data-dot="22,62"><i>2</i><div><strong>Заболонь</strong><span>серая полоса вдоль кромки</span></div></li>
@@ -231,10 +231,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 <section class="hm" id="models">
   <div class="hm__head"><h2>Четыре модели</h2><p>Каждая собрана так же: кело с двух сторон, каркас и утеплитель внутри.</p></div>
   <div class="hm__row">
-    <a class="hm__it" href="C:/Program Files/Git/kelo-doors-preview/doors/vertical/"><video muted loop playsinline preload="metadata" src="C:/Program Files/Git/kelo-doors-preview/img/seq/v/vertical.mp4"></video><b>Вертикальная</b><span>от 54 000 ₽</span></a>
-    <a class="hm__it" href="C:/Program Files/Git/kelo-doors-preview/doors/horizontal/"><video muted loop playsinline preload="metadata" src="C:/Program Files/Git/kelo-doors-preview/img/seq/v/horizontal.mp4"></video><b>Горизонтальная</b><span>от 47 000 ₽</span></a>
-    <a class="hm__it" href="C:/Program Files/Git/kelo-doors-preview/doors/combined/"><video muted loop playsinline preload="metadata" src="C:/Program Files/Git/kelo-doors-preview/img/seq/v/combined.mp4"></video><b>Комбинированная</b><span>от 70 000 ₽</span></a>
-    <a class="hm__it" href="C:/Program Files/Git/kelo-doors-preview/doors/glass/"><video muted loop playsinline preload="metadata" src="C:/Program Files/Git/kelo-doors-preview/img/seq/v/glass.mp4"></video><b>Стеклянная</b><span>от 75 000 ₽</span></a>
+    <a class="hm__it" href="/kelo-doors-preview/doors/vertical/"><video muted loop playsinline preload="metadata" src="/kelo-doors-preview/img/seq/v/vertical.mp4"></video><b>Вертикальная</b><span>от 54 000 ₽</span></a>
+    <a class="hm__it" href="/kelo-doors-preview/doors/horizontal/"><video muted loop playsinline preload="metadata" src="/kelo-doors-preview/img/seq/v/horizontal.mp4"></video><b>Горизонтальная</b><span>от 47 000 ₽</span></a>
+    <a class="hm__it" href="/kelo-doors-preview/doors/combined/"><video muted loop playsinline preload="metadata" src="/kelo-doors-preview/img/seq/v/combined.mp4"></video><b>Комбинированная</b><span>от 70 000 ₽</span></a>
+    <a class="hm__it" href="/kelo-doors-preview/doors/glass/"><video muted loop playsinline preload="metadata" src="/kelo-doors-preview/img/seq/v/glass.mp4"></video><b>Стеклянная</b><span>от 75 000 ₽</span></a>
   </div>
 </section>
 
@@ -244,20 +244,20 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     <div class="head"><h2>Баня у озера. <span class="tbd" title="Срок назван в видео Андрея: «сдан 5–6 лет назад». Подтвердить год и подпись объекта">Шесть лет спустя</span></h2>
     <p class="lead">Объект в Карелии, который мы отделали кело целиком. Снято сейчас, без подготовки: так дерево выглядит через годы работы.</p></div>
     <div class="story">
-      <img class="story__main" src="C:/Program Files/Git/kelo-doors-preview/img/obj-lake-entrance.webp" alt="Входная дверь из кело в бане на берегу озера">
-      <img class="story__side" src="C:/Program Files/Git/kelo-doors-preview/img/door-bath-8.webp" alt="Дверь в помывочную с наличником из необрезной доски">
-      <img class="story__side" src="C:/Program Files/Git/kelo-doors-preview/img/door-horizontal-room.webp" alt="Комната отдыха: дверь, обшивка стен и скамья из кело">
+      <img class="story__main" src="/kelo-doors-preview/img/obj-lake-entrance.webp" alt="Входная дверь из кело в бане на берегу озера">
+      <img class="story__side" src="/kelo-doors-preview/img/door-bath-8.webp" alt="Дверь в помывочную с наличником из необрезной доски">
+      <img class="story__side" src="/kelo-doors-preview/img/door-horizontal-room.webp" alt="Комната отдыха: дверь, обшивка стен и скамья из кело">
     </div>
     <div class="story__text" style="display: block; max-width: 46em">
       <p>Двери здесь стоят и снаружи, и внутри: входные, в помывочную, в комнату отдыха. Наружная доска ничем не покрыта — это её естественный цвет.</p>
     </div>
-    <p class="more"><a class="btn btn--ghost" href="C:/Program Files/Git/kelo-doors-preview/projects/">Все работы</a></p>
+    <p class="more"><a class="btn btn--ghost" href="/kelo-doors-preview/projects/">Все работы</a></p>
   </div>
 </section>
 
 <section class="block" id="production">
   <div class="wrap prodv">
-    <div class="prodv__video"><video muted loop playsinline preload="metadata" poster="C:/Program Files/Git/kelo-doors-preview/img/film-poster.jpg" src="C:/Program Files/Git/kelo-doors-preview/img/film.mp4" aria-label="Мастерская: шлифовка, склейка и готовые двери из кело"></video></div>
+    <div class="prodv__video"><video muted loop playsinline preload="metadata" poster="/kelo-doors-preview/img/film-poster.jpg" src="/kelo-doors-preview/img/film.mp4" aria-label="Мастерская: шлифовка, склейка и готовые двери из кело"></video></div>
     <div class="prodv__text">
       <h2>Производство</h2>
       <p class="lead">Мастерская в Петрозаводске. Каждую дверь собирают вручную.</p>
@@ -267,7 +267,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
         <li><b>Сборка</b><span>Каркас на шип-паз, клей и струбцины.</span></li>
         <li><b>Шлифовка</b><span>Вручную, с сохранением живого края.</span></li>
       </ol>
-      <p><a class="textlink" href="C:/Program Files/Git/kelo-doors-preview/production/">Как мы делаем двери</a></p>
+      <p><a class="textlink" href="/kelo-doors-preview/production/">Как мы делаем двери</a></p>
     </div>
   </div>
 </section>
@@ -281,7 +281,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
       <li><b>Оплата и изготовление</b><span><span class="tbd" title="Способы оплаты и размер предоплаты Андрей не называл — спросить">Оплата удобным способом</span>, затем изготавливаем дверь.</span></li>
       <li><b>Доставка и получение</b><span>Пришлём фото готовой двери, упакуем и отправим.</span></li>
     </ol>
-    <p class="more"><a class="textlink" href="C:/Program Files/Git/kelo-doors-preview/delivery/">Подробнее о доставке и заказе</a></p>
+    <p class="more"><a class="textlink" href="/kelo-doors-preview/delivery/">Подробнее о доставке и заказе</a></p>
   </div>
 </section>
 
@@ -304,7 +304,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
       <label class="field">Имя<input name="name" autocomplete="name"></label>
       <label class="field">Телефон<input name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>
       <label class="field full">Комментарий<textarea name="note" placeholder="Если удобно — размеры проёма и куда дверь: баня, дом, входная"></textarea></label>
-      <label class="check full"><input type="checkbox" required><span>Согласен на обработку персональных данных. <a href="C:/Program Files/Git/kelo-doors-preview/privacy/#consent">Текст согласия</a> и <a href="C:/Program Files/Git/kelo-doors-preview/privacy/">политика обработки</a>.</span></label>
+      <label class="check full"><input type="checkbox" required><span>Согласен на обработку персональных данных. <a href="/kelo-doors-preview/privacy/#consent">Текст согласия</a> и <a href="/kelo-doors-preview/privacy/">политика обработки</a>.</span></label>
       <button class="btn full" type="submit">Свяжитесь со мной</button>
     </form>
       <div class="fq__contacts" id="contacts">
@@ -323,13 +323,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 <footer class="foot">
   <div class="wrap foot__in">
     <div><svg class="foot__stamp" viewBox="0 0 100 100" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M50 3L97 50L50 97L3 50Z"/><g transform="translate(27.5 25) scale(.5)"><defs><clipPath id="ks"><rect x="24.25" y="8" width="39.75" height="84"/></clipPath></defs><g clip-path="url(#ks)" fill="none" stroke="currentColor" stroke-width="7.5"><path d="M28 8V92"/><path d="M88 -11.08L28 50L88 111.08"/><path d="M104 -11.08L44 50L104 111.08"/></g></g></svg><b>KELO KARELIA</b><br>Двери из сухостойной сосны кело.<br>Петрозаводск, Республика Карелия.<br><span class="tbd" title="Нужны данные ООО: наименование, ИНН, ОГРН, адрес">Наименование, ИНН, ОГРН и адрес — после получения реквизитов.</span></div>
-    <div><b>Двери</b><a href="C:/Program Files/Git/kelo-doors-preview/doors/">Все модели и цены</a><a href="C:/Program Files/Git/kelo-doors-preview/doors/horizontal/">Горизонтальная</a><a href="C:/Program Files/Git/kelo-doors-preview/doors/vertical/">Вертикальная</a><a href="C:/Program Files/Git/kelo-doors-preview/doors/combined/">Комбинированная</a><a href="C:/Program Files/Git/kelo-doors-preview/doors/glass/">Стеклянная</a><a href="C:/Program Files/Git/kelo-doors-preview/products/">Другие изделия</a></div>
-    <div><b>Мастерская</b><a href="C:/Program Files/Git/kelo-doors-preview/about-kelo/">О кело</a><a href="C:/Program Files/Git/kelo-doors-preview/production/">Производство</a><a href="C:/Program Files/Git/kelo-doors-preview/projects/">Наши работы</a><a href="C:/Program Files/Git/kelo-doors-preview/journal/">Блог</a><a href="C:/Program Files/Git/kelo-doors-preview/partners/">Партнёрам</a></div>
-    <div><b>Заказ</b><a href="C:/Program Files/Git/kelo-doors-preview/delivery/">Доставка и заказ</a><a href="C:/Program Files/Git/kelo-doors-preview/contacts/">Контакты</a><a href="tel:+79110506583">+7 911 050-65-83</a><a href="https://t.me/dveri_iz_kelo">Telegram</a><a href="https://www.instagram.com/dveri_iz_kelo" target="_blank" rel="noopener">Instagram</a><a href="C:/Program Files/Git/kelo-doors-preview/privacy/">Политика обработки персональных данных</a></div>
+    <div><b>Двери</b><a href="/kelo-doors-preview/doors/">Все модели и цены</a><a href="/kelo-doors-preview/doors/horizontal/">Горизонтальная</a><a href="/kelo-doors-preview/doors/vertical/">Вертикальная</a><a href="/kelo-doors-preview/doors/combined/">Комбинированная</a><a href="/kelo-doors-preview/doors/glass/">Стеклянная</a><a href="/kelo-doors-preview/products/">Другие изделия</a></div>
+    <div><b>Мастерская</b><a href="/kelo-doors-preview/about-kelo/">О кело</a><a href="/kelo-doors-preview/production/">Производство</a><a href="/kelo-doors-preview/projects/">Наши работы</a><a href="/kelo-doors-preview/journal/">Блог</a><a href="/kelo-doors-preview/partners/">Партнёрам</a></div>
+    <div><b>Заказ</b><a href="/kelo-doors-preview/delivery/">Доставка и заказ</a><a href="/kelo-doors-preview/contacts/">Контакты</a><a href="tel:+79110506583">+7 911 050-65-83</a><a href="https://t.me/dveri_iz_kelo">Telegram</a><a href="https://www.instagram.com/dveri_iz_kelo" target="_blank" rel="noopener">Instagram</a><a href="/kelo-doors-preview/privacy/">Политика обработки персональных данных</a></div>
   </div><p style="margin-top: 28px; font-size: 13px; opacity: .7" class="wrap">Предварительная версия сайта. Пунктиром подчёркнуто то, что нужно подтвердить или дополнить; заявки из формы пока никуда не отправляются.</p>
 </footer>
 
-<script src="C:/Program Files/Git/kelo-doors-preview/assets/shared.js?v=202612091455"></script>
+<script src="/kelo-doors-preview/assets/shared.js?v=202612091459"></script>
 <script>
 (function () {
   const N = 96, TURN = 60, cv = document.getElementById('hxc'), cx = cv.getContext('2d');
@@ -344,7 +344,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     m.textContent = j + 1; m.style.left = dx + '%'; m.style.top = dy + '%'; mk.appendChild(m); linesB[i][j] = m;
   }));
   const im = []; let cur = -1, want = 0;
-  for (let i = 0; i < N; i++) { const g = new Image(); g.src = 'C:/Program Files/Git/kelo-doors-preview/img/seq/hero/' + String(i).padStart(2, '0') + '.webp'; g.onload = () => { if (i === want) draw(want, true); }; im.push(g); }
+  for (let i = 0; i < N; i++) { const g = new Image(); g.src = '/kelo-doors-preview/img/seq/hero/' + String(i).padStart(2, '0') + '.webp'; g.onload = () => { if (i === want) draw(want, true); }; im.push(g); }
   function draw(i, force) { if ((i === cur && !force) || !im[i].complete || !im[i].naturalWidth) return; cur = i; cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(im[i], 0, 0, cv.width, cv.height); }
   const cl = v => Math.max(0, Math.min(1, v)), phone = matchMedia('(max-width: 900px)');
   function frame() {
@@ -388,6 +388,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 })();
 </script>
 
-<script src="C:/Program Files/Git/kelo-doors-preview/assets/site.js?v=202612091455"></script>
+<script src="/kelo-doors-preview/assets/site.js?v=202612091459"></script>
 </body>
 </html>
