@@ -17,3 +17,8 @@
   });
   document.addEventListener('submit', e => { if (e.target.closest('form[data-proto], form[data-lead]')) goal('lead'); });
 })();
+// Шапка главной: прозрачная над первым экраном, с подложкой после начала прокрутки
+(function () {
+  const t = document.querySelector('.top--over'); if (!t) return;
+  const f = () => t.classList.toggle('is-solid', scrollY > 30); addEventListener('scroll', f, { passive: true }); f();
+})();
